@@ -6,13 +6,13 @@
 
 | Поле | Фактическое состояние |
 |---|---|
-| STATUS | **IN PROGRESS — публикация явно разрешена, repository создан; commit/push и проверки ниже выполняются** |
+| STATUS | **DONE — public source published, anonymous verification and remote CI PASS** |
 | PUBLIC REPOSITORY | [chidori31/mesto-est](https://github.com/chidori31/mesto-est); создан по явному разрешению пользователя, POST → 201 |
 | VISIBILITY | **PUBLIC**, подтверждено GitHub API |
 | DEFAULT BRANCH | `main` (локальная и GitHub default branch) |
-| LATEST COMMIT | Отсутствует: исходный repository не имеет commits |
+| LATEST COMMIT | [Актуальный main HEAD](https://github.com/chidori31/mesto-est/commits/main); проверенный source import: `9796010e28f0a145603f290aeb00656eeffeeddb`, `chore: publish verified MVP and contribution governance` |
 | SECURITY SCAN | PASS: финальный Gitleaks candidate scan, exit 0; отдельно frontend bundle и exact-known-secret audit |
-| GIT HISTORY SECRET SCAN | NOT AVAILABLE — отсутствуют commits, refs и reflog; история не переписывалась |
+| GIT HISTORY SECRET SCAN | PASS после первого commit: 1 commit / около 2.45 MB, exit 0; до первого импорта история отсутствовала, её переписывание не требовалось |
 | CONFIDENTIAL MATERIAL AUDIT | PASS: официальный PDF отсутствует; свой PDF/screenshots проверены; public redactions и exclusions применены |
 | README | PASS: public positioning/launch/limitations/contribution policy |
 | CONTRIBUTING | PASS: fork/branch → PR → review → merge → evidence |
@@ -20,8 +20,8 @@
 | SECURITY.md | PASS: private reporting, без личного email |
 | CODEOWNERS | PASS: `* @chidori31`; аккаунт проверен через authenticated GET /user |
 | LICENSE | NO LICENSE для собственного кода; USER DECISION REQUIRED для выбора. Сторонний DATA-API `licence.md` сохранён |
-| CI | LOCAL REQUIRED CHECKS PASS; REMOTE CI NOT RUN — до первого push |
-| BRANCH PROTECTION | PENDING — применяется после первого push; planned settings в governance runbook |
+| CI | LOCAL PASS; [REMOTE CI PASS](https://github.com/chidori31/mesto-est/actions/runs/35595312388), все 5 jobs, проверенный source import |
+| BRANCH PROTECTION | ENABLED: PR + Code Owner review + Quality gate; force push/deletion запрещены; admin bypass владельца сохранён |
 | PRODUCTION CODE CHANGES | NONE; все 87 runtime/config файлов совпадают с исходным SHA256 и в working tree, и в staged Git blobs |
 | NEW TEAM CONTRIBUTION POLICY | PR-based; collaborator permissions не выдавались |
 
@@ -62,7 +62,7 @@ Gitleaks **8.30.1** получен из официального release, ZIP SH
 | `npm run build` | PASS, Vite 495ms |
 | `backend/.venv/Scripts/python.exe scripts/verify_submission.py --strict` из repo root | PASS: 23 operations, 14 checks + 1 cleanup; 12 external-input warnings upstream |
 
-Самый тяжёлый PostgreSQL/concurrency suite повторно не запускался: runtime M14–M16 сохраняется, это явно разрешено scope M17. Полный workflow использует PostgreSQL service, но новый remote CI пока не запускался. Docker daemon локально недоступен; новая Docker build проверка не заявляется.
+Локально самый тяжёлый PostgreSQL/concurrency suite повторно не запускался: runtime M14–M16 сохраняется, это разрешено scope M17. **На GitHub полный workflow реально прошёл** с PostgreSQL service, dependency install, полным pytest (включая races/migrations), frontend browser fixtures и Docker build/Compose smoke. Локальный Docker daemon недоступен; Docker PASS относится к GitHub runner.
 
 Приватные audit-команды из task workspace (не из public clone):
 
@@ -76,7 +76,7 @@ Gitleaks **8.30.1** получен из официального release, ZIP SH
 
 ### Final publication candidate
 
-- `backend/.venv/Scripts/python.exe work/m17-public/verify_public_candidate.py` через task-relative путь `outputs/mesto-est/backend/.venv/Scripts/python.exe` — PASS: Git-visible source, внутренние ссылки, публичный CA и исключения, 87 неизменённых runtime hashes.
+- `outputs/mesto-est/backend/.venv/Scripts/python.exe work/m17-public/verify_public_candidate.py` из task workspace — PASS: Git-visible source, внутренние ссылки, публичный CA и исключения, 87 неизменённых runtime hashes.
 - Из `work/m17-public/public-candidate`: `../tools/gitleaks-8.30.1/gitleaks.exe dir . --config .gitleaks.toml --redact=100 --ignore-gitleaks-allow --no-banner --no-color --report-format json --report-path ../gitleaks-public-final.json` — PASS, exit 0, реально просканировано около 2.28 MB. Предварительный запуск с task-root путём `work/...` просканировал 0 bytes из-за scratch exclusion и **не засчитан**.
 - `git add --all`, `git add --renormalize .`, `git diff --cached --check` — PASS после устранения trailing whitespace в четырёх исторических verification artifacts. Первоначальный diff check возвращал exit 2; исправлены только presentation whitespace и EOF.
 - `git branch -m main`, `git branch --show-current` — PASS; локальная branch `main`.
@@ -84,12 +84,49 @@ Gitleaks **8.30.1** получен из официального release, ZIP SH
 
 Исправлены 15 старых относительных ссылок внутри архивной архитектуры: они учитывают её расположение в `docs/history/`. `.gitattributes` сохраняет байты проверенного baseline и vendor/CA hashes независимо от Windows `core.autocrlf`; Linux shell entrypoints сохраняют LF. Проверка staged blobs отдельно подтвердила отсутствие изменений всех 87 runtime/config файлов. Production code, locks и migrations не переписывались.
 
+## Public release verification
+
+**21.09.2026 11:42:05 UTC — PASS без авторизации:** GitHub показывает PUBLIC/main и отрендеренный README. Anonymous API/tree и скачанный codeload ZIP содержат ровно 320 проверенных файлов. Каждый файл архива побайтно совпал с локальным commit. Source, Docker, OpenAPI/DATA-API и governance доступны; `.env`, private directories и закрытая инструкция отсутствуют. SHA256 именно этого скачанного архива source import: `85833d1c4cd8424c33cc19a410b00ebab3296141cb3cf562bc634e733450efc8` (не final submission freeze M16).
+
+**21.09.2026 11:43:09 UTC — REMOTE CI PASS:** [run 35595312388](https://github.com/chidori31/mesto-est/actions/runs/35595312388) на source commit `9796010e28f0a145603f290aeb00656eeffeeddb`. Успешны Backend and PostgreSQL, Frontend, Workflow and secret scan, Docker and Compose smoke, Quality gate. CI запускается по push/PR; commit с итоговым отчётом также запускает workflow. Последний hash доступен по main HEAD выше; исходный проверенный commit указан явно, чтобы не создавать самоссылочный checksum отчёта.
+
+GitHub API подтвердил owner/admin `chidori31`, отсутствие CODEOWNERS errors, protection `main` и private vulnerability reporting. Обязательный check: `Quality gate`. Для обычных contributors нужны PR и Code Owner approval; владелец/admin сохраняет bypass, чтобы его собственная работа не требовала внешнего reviewer. Collaborator permissions не выдавались.
+
+Фактически выполнено из repository root:
+
+```sh
+git config --local user.name chidori31
+git config --local user.email kali31ux3@gmail.com
+git remote add origin https://github.com/chidori31/mesto-est.git
+git remote -v
+git commit -m "chore: publish verified MVP and contribution governance"
+git push -u origin main
+```
+
+Все команды — exit 0. Email выбран пользователем отдельно для публичного commit. GitHub secret не записан в remote URL. Первый push создал main без force.
+
+Дополнительные фактические проверки из task workspace:
+
+```powershell
+& outputs/mesto-est/backend/.venv/Scripts/python.exe work/m17-public/github_release.py create
+& outputs/mesto-est/backend/.venv/Scripts/python.exe work/m17-public/github_release.py protect
+& outputs/mesto-est/backend/.venv/Scripts/python.exe work/m17-public/github_release.py status
+& outputs/mesto-est/backend/.venv/Scripts/python.exe work/m17-public/verify_public_remote.py
+```
+
+Exit 0: repository create HTTP201, protection PUT/GET200, private security reporting PUT204/GET enabled, public archive comparison PASS. History scan из repo root:
+
+```powershell
+& ../../work/m17-public/tools/gitleaks-8.30.1/gitleaks.exe git . --config .gitleaks.toml --redact=100 --ignore-gitleaks-allow --no-banner --no-color --report-format json --report-path ../../work/m17-public/gitleaks-history-final.json
+```
+
+Exit 0, no leaks. Публичный GitHub дополнительно открыт через внешний read-only web tool; README и исходники видны без входа.
+
 ## Remaining actions
 
-1. Создание PUBLIC `chidori31/mesto-est` и push явно разрешены пользователем. Для commit пользователь отдельно выбрал имя `chidori31` / email `kali31ux3@gmail.com`; этот email будет публичным в history. Настройка только local repository.
-2. Создать commit и push без force; проверить anonymous public view/contents/CI; настроить main protection; заполнить реальные hash/status.
+**Обязательных действий пользователя для публикации M17 нет.** Подтверждение дополнительных вкладов принимается позднее через PR. Выбор лицензии требует отдельного решения, если владелец хочет установить условия использования/распространения. Рекомендация rotation ранее раскрытых credentials приведена выше; автоматическая rotation не выполнялась.
 
-M17 не закрывает оставшиеся live проверки M16 и не создаёт tag `final`.
+M17 не закрывает оставшиеся live проверки M16 и не создаёт tag `final`. Изменения после первого push ограничены итоговым отчётом о публикации; после его синхронизации работа останавливается.
 
 ## Message for new team members
 
