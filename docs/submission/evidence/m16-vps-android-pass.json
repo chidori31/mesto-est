@@ -1,0 +1,82 @@
+{
+  "date": "2026-09-20",
+  "status": "PASS_ANDROID_LAUNCH_AUTH_PASS_UI",
+  "user_statements": [
+    "Код и qr есть, всё окей",
+    "Платформа андроид"
+  ],
+  "platform": "Android",
+  "client_version": "NOT RECORDED",
+  "booking_id": "PRIVATE-LIVE-REF-013",
+  "safe_requests": [
+    {
+      "timestamp": "2026-09-20T11:21:32.555851+00:00",
+      "request_id": "PRIVATE-LIVE-REF-011",
+      "event": "request_completed",
+      "status_code": 200,
+      "action": "detail"
+    },
+    {
+      "timestamp": "2026-09-20T11:21:35.892442+00:00",
+      "request_id": "PRIVATE-LIVE-REF-003",
+      "event": "request_completed",
+      "status_code": 200,
+      "action": "pass_view"
+    },
+    {
+      "timestamp": "2026-09-20T11:21:50.640710+00:00",
+      "request_id": "PRIVATE-LIVE-REF-018",
+      "event": "request_completed",
+      "status_code": 200,
+      "action": "pass_view"
+    },
+    {
+      "timestamp": "2026-09-20T11:22:05.604277+00:00",
+      "request_id": "PRIVATE-LIVE-REF-014",
+      "event": "request_completed",
+      "status_code": 200,
+      "action": "pass_view"
+    },
+    {
+      "timestamp": "2026-09-20T11:22:20.617875+00:00",
+      "request_id": "PRIVATE-LIVE-REF-006",
+      "event": "request_completed",
+      "status_code": 200,
+      "action": "pass_view"
+    },
+    {
+      "timestamp": "2026-09-20T11:22:35.711276+00:00",
+      "request_id": "PRIVATE-LIVE-REF-016",
+      "event": "request_completed",
+      "status_code": 200,
+      "action": "pass_view"
+    }
+  ],
+  "owner_read_only": {
+    "checkins": [],
+    "pass_count": 1,
+    "session_id": "PRIVATE-LIVE-REF-002",
+    "observed_at": "2026-09-20T11:23:26.012858+00:00",
+    "booking_status": "CONFIRMED",
+    "revoked_pass_count": 0,
+    "observed_pass_reader_matches_booking_b": true
+  },
+  "production_guards": {
+    "production": true,
+    "dev_auth": false,
+    "demo_mode": false
+  },
+  "proof": "Real B user report plus protected detail/pass_view HTTP200, observed actor matches B booking owner, production DEV auth disabled.",
+  "bridge_scope": "PASS: WebApp.initData used by deployed frontend and signed auth accepted. Scanner/openMaxLink/other capabilities not thereby proven.",
+  "raw_credentials_captured": false,
+  "agent_business_mutations": 0,
+  "remaining": [
+    "Coordinator first and repeated check-in",
+    "B USED state",
+    "Native scanner/manual fallback evidence",
+    "Real MAX Web mini-app",
+    "Failure paths and timed full rehearsals",
+    "Final freeze"
+  ],
+  "public_edition_note": "M17 redacts machine paths and live object/request IDs. PRIVATE-LIVE-REF labels are not API inputs. Verification outcomes/timestamps are preserved."
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic upgrade head",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic downgrade base",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic upgrade head",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic upgrade head",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic current",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "0002_domain (head)"
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic check",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "No new upgrade operations detected."
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "No new upgrade operations detected.\n..............................No new upgrade operations detected.\nNo new upgrade operations detected.\n...................                        [100%]\n49 passed in 12.43s"
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m ruff check .",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "All checks passed!"
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m ruff format --check .",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "32 files already formatted"
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m pip check",
+    "status": "PASS",
+    "exit_code": 0,
+    "output": "No broken requirements found."
+  },
+  {
+    "check": "M1 revision, dependency lock and historical reports unchanged",
+    "status": "PASS"
+  },
+  {
+    "check": "No generated credentials in Git-visible files",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,45 @@
+
+added 222 packages in 5s
+
+> mesto-est-miniapp@0.1.0 lint
+> eslint .
+
+
+> mesto-est-miniapp@0.1.0 typecheck
+> tsc --noEmit
+
+
+> mesto-est-miniapp@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.1 [39m[90m/tmp/m13-frontend[39m
+
+ [32m✓[39m src/Pass.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 105[2mms[22m[39m
+ [32m✓[39m src/CheckIn.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 321[2mms[22m[39m
+ [32m✓[39m src/Coordinator.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 407[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[33m 420[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 12:30:00
+[2m   Duration [22m 1.17s[2m (environment 51%, tests 32%, import 9%, transform 8%, worker 1%)[22m
+
+
+> mesto-est-miniapp@0.1.0 build
+> tsc --noEmit && vite build
+
+[36mvite v8.3.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 49 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:  0.39 kB
+dist/assets/index-CoU93SSr.css    6.90 kB │ gzip:  2.28 kB
+dist/assets/index-BwSgp7gq.js   273.29 kB │ gzip: 86.23 kB
+
+[32m✓ built in 145ms[39m
+Installing dependencies...
+Running 7 tests using 3 workers
+·······
+  7 passed (4.5s)

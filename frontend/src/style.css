@@ -1,0 +1,548 @@
+:root {
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #183e36;
+  background: #f5f4ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  line-height: 1.5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 14px;
+  background: #1e5746;
+  color: white;
+  min-height: 48px;
+  padding: 12px 20px;
+  font-weight: 650;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #dd793b;
+  outline-offset: 4px;
+}
+h1:focus {
+  outline: none;
+}
+.shell {
+  max-width: 860px;
+  margin: auto;
+  padding: 0 24px;
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid #dbdfd6;
+  font-size: 19px;
+  font-weight: 750;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: #1e5746;
+  color: #edfab8;
+  border-radius: 14px;
+  font-size: 27px;
+}
+.brand-caption {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #68756b;
+  letter-spacing: 0.03em;
+}
+.max-label {
+  margin-left: auto;
+  border: 1px solid #d6dbd1;
+  border-radius: 24px;
+  padding: 5px 11px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+main {
+  min-height: 70vh;
+  padding: 32px 0 48px;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.text-button {
+  background: transparent;
+  color: #39644d;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.16em;
+  color: #637b65;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 43px);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 20px 0 14px;
+}
+h3 {
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+.lead {
+  color: #778175;
+  margin: 14px 0 30px;
+  font-size: 15px;
+}
+.surface,
+.booking-card {
+  background: #fff;
+  border: 1px solid #e0e4da;
+  border-radius: 22px;
+  padding: 28px;
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.booking-card {
+  text-align: left;
+  color: #183e36;
+  min-width: 0;
+  box-shadow: 0 3px 0 #e8eadf;
+  font-weight: 400;
+}
+.booking-card h2 {
+  overflow-wrap: anywhere;
+}
+.booking-card p {
+  font-size: 13px;
+  color: #6c786d;
+  margin: 7px 0 28px;
+}
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #eaf2dd;
+  color: #42623c;
+}
+.badge.cancelled {
+  background: #f8eae3;
+  color: #9a573c;
+}
+.badge.expired {
+  background: #edefe9;
+  color: #697164;
+}
+.demo {
+  font-size: 10px;
+  margin-left: 8px;
+  color: #806121;
+}
+.date {
+  font-size: 14px;
+  font-weight: 600;
+}
+.card-link {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #edf0e7;
+  padding-top: 16px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.card-link span {
+  font-size: 20px;
+  line-height: 1;
+}
+.state {
+  text-align: center;
+  padding: 46px 24px;
+}
+.state p {
+  max-width: 430px;
+  margin: 16px auto;
+  color: #6e7b70;
+  font-size: 14px;
+}
+.state button {
+  margin-top: 12px;
+}
+.empty-symbol,
+.pass-symbol {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+  background: #eef3e1;
+  margin: 0 auto 24px;
+  font-size: 32px;
+  color: #638051;
+}
+.pass-symbol {
+  background: #e5eedd;
+}
+.detail h2 {
+  font-size: 30px;
+  overflow-wrap: anywhere;
+}
+.detail dl {
+  margin: 26px 0;
+}
+.detail dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #788274;
+  margin-top: 24px;
+}
+.detail dd {
+  margin: 6px 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.detail small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  color: #7a8375;
+  margin-top: 6px;
+}
+.detail > button {
+  width: 100%;
+  margin-top: 20px;
+}
+.instructions {
+  background: #f4f6ee;
+  padding: 18px;
+  border-radius: 12px;
+}
+.instructions p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  margin: 0;
+}
+.confirmation {
+  font-size: 13px;
+  color: #497543;
+}
+.chat-note {
+  text-align: center;
+  margin-top: 32px;
+}
+.chat-note p {
+  font-size: 12px;
+  color: #7b8376;
+}
+.secondary {
+  background: transparent;
+  border: 1px solid #cbd7c6;
+  color: #365f47;
+}
+.muted {
+  font-size: 12px !important;
+}
+.dev-banner {
+  padding: 12px;
+  background: #fff0bd;
+  color: #624400;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.welcome {
+  margin-top: 20px;
+}
+.welcome p {
+  color: #6d796f;
+}
+.welcome form {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.welcome label {
+  font-size: 13px;
+}
+input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #a9b5a7;
+  border-radius: 10px;
+  padding: 10px;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #dfe3d8;
+  padding: 24px 0;
+  font-size: 11px;
+  color: #75816f;
+}
+footer span {
+  font-size: 10px;
+}
+.spinner {
+  display: block;
+  width: 25px;
+  height: 25px;
+  border: 2px solid #dfe9d5;
+  border-top-color: #2e6348;
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+@media (max-width: 580px) {
+  .shell {
+    padding: 0 18px;
+  }
+  .brand {
+    padding: 20px 0;
+  }
+  main {
+    padding-top: 22px;
+  }
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+  .surface,
+  .booking-card {
+    padding: 24px;
+  }
+  .state {
+    padding: 38px 22px;
+  }
+  .detail h2 {
+    font-size: 27px;
+  }
+  footer span {
+    max-width: 130px;
+    text-align: right;
+  }
+}
+.pass-card {
+  text-align: center;
+}
+.pass-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.pass-card small {
+  display: block;
+  color: #75816f;
+  font-size: 12px;
+}
+.pass-card .pass-state {
+  margin: 24px 0 12px;
+  font-size: 16px;
+}
+.pass-qr {
+  width: 232px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 16px auto;
+}
+.short-code {
+  font:
+    700 24px ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  color: #214c3d;
+  margin: 12px 0 24px;
+  overflow-wrap: anywhere;
+}
+.pass-card .instructions {
+  text-align: left;
+  margin-top: 20px;
+}
+.session-picker,
+.manual-entry {
+  display: grid;
+  gap: 12px;
+}
+.session-picker {
+  margin-bottom: 24px;
+}
+.manual-entry {
+  margin-top: 24px;
+}
+.manual-entry input {
+  text-transform: uppercase;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.15em;
+}
+.session-picker label,
+.manual-entry label {
+  font-size: 13px;
+  font-weight: 650;
+}
+.checkin-result {
+  margin-top: 24px;
+  border-radius: 14px;
+  background: #eaf2dd;
+  padding: 20px;
+  color: #345f3d;
+}
+.checkin-result p {
+  font-size: 13px;
+}
+.error-note {
+  background: #f8eae3;
+  color: #88472e;
+  padding: 16px;
+  border-radius: 12px;
+}
+.scan-confirm {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #ccd7c4;
+  border-radius: 12px;
+}
+.pass-card h2 {
+  overflow-wrap: anywhere;
+}
+.coordinator nav {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.coordinator .booking-grid {
+  margin-top: 24px;
+}
+.coordinator h2 {
+  overflow-wrap: anywhere;
+}
+.coordinator select,
+.coordinator textarea {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid #ccd7c4;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.session-form {
+  margin-top: 20px;
+}
+.session-form fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.session-form label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.session-form .checkbox {
+  display: flex;
+  align-items: center;
+}
+.session-form input[type="checkbox"] {
+  width: 20px;
+  min-height: 20px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 12px;
+}
+.stats div {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f1f3eb;
+}
+.stats dd {
+  margin: 8px 0 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+.danger {
+  background: #a13527;
+  color: white;
+}
+.cancel-confirm {
+  border: 2px solid #a13527;
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 20px;
+}
+.participants {
+  list-style: none;
+  padding: 0;
+}
+.participants li {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #e1e4d9;
+  padding: 16px 0;
+}

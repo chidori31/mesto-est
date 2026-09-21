@@ -1,0 +1,18 @@
+{
+  "recorded_at_utc": "2026-09-19T12:10:48Z",
+  "source": "User response after opening the official startapp link as real account B",
+  "bot": "t728_hakaton_max_bot",
+  "launch_url": "https://max.ru/t728_hakaton_max_bot",
+  "exact_client_error": "Нет мини-приложения для запуска",
+  "http_status": null,
+  "http_status_note": "Client UI error reported by user; no HTTP response captured",
+  "result": "BLOCKED — no launchable mini-app for this bot; owner action required",
+  "configured_miniapp_url_in_owner_console": "NOT VERIFIED — console unavailable to user",
+  "requested_miniapp_url": "https://147.45.216.95/miniapp/",
+  "ip_url_validation_in_owner_console": "NOT TESTED; this error is not proof of IP URL rejection",
+  "real_initdata_received_and_validated": "NOT VERIFIED",
+  "pass_ui_and_checkin": "NOT VERIFIED",
+  "existing_live_bot_redistribution": "PASS, recorded separately",
+  "next_action": "Bot owner configures mini-app URL and launch button, confirms save or reports exact validation/access restriction; then real MAX launch is retried",
+  "public_edition_note": "M17 redacts machine paths and live object/request IDs. PRIVATE-LIVE-REF labels are not API inputs. Verification outcomes/timestamps are preserved."
+}

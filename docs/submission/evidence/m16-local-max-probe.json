@@ -1,0 +1,10 @@
+{
+  "tls_verification": true,
+  "get_me": "PASS",
+  "get_subscriptions": "PASS",
+  "get_me_http_status": 200,
+  "bot_username": "t728_hakaton_max_bot",
+  "bot_url": "https://max.ru/t728_hakaton_max_bot",
+  "get_subscriptions_http_status": 200,
+  "subscriptions_count": 0
+}

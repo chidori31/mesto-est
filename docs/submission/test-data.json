@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "organization": {
+    "id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b",
+    "name": "Парки Казани — DEMO"
+  },
+  "venue": {
+    "id": "d15cab67-b4e2-5137-ae77-b0ded9a181e6",
+    "name": "Творческий павильон — DEMO"
+  },
+  "session": {
+    "title": "Гончарный мастер-класс",
+    "capacity": 1,
+    "id_rule": "uuid5(run_id, session); obtain from demo status",
+    "time_rule": "starts_at = DB clock + 1 day; duration 1 hour"
+  },
+  "users": [
+    {
+      "role": "user_a",
+      "id": "0c0c9d38-af13-52d9-b7a6-f45ff0fb563f",
+      "max_user_id": 900000000001,
+      "initial_status": "CONFIRMED"
+    },
+    {
+      "role": "user_b",
+      "id": "4653fdd8-5c14-5e6b-871b-bb3642e0dce1",
+      "max_user_id": 900000000002,
+      "initial_status": "WAITING"
+    },
+    {
+      "role": "coordinator",
+      "id": "c97ad7ef-13cf-5b40-a52d-49401fa9cfb1",
+      "max_user_id": 900000000003,
+      "initial_status": "COORDINATOR"
+    }
+  ],
+  "credentials": "Not included. Synthetic IDs are not real MAX accounts. Live identities require private provisioning."
+}

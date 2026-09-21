@@ -1,0 +1,201 @@
+{
+  "name": "mesto-est",
+  "resources": [
+    {
+      "address": "database.postgres",
+      "type": "database",
+      "kind": "database",
+      "engine": "postgres",
+      "name": "postgres",
+      "image": "ghcr.io/railwayapp-templates/postgres-ssl:17@sha256:f79fd6806f02297f206ce01258f287e4f93faea2a6a2aaaffc24fe684417f0fb",
+      "output": "DATABASE_URL",
+      "defaultMountPath": "/var/lib/postgresql/data",
+      "source": {
+        "type": "image",
+        "image": "ghcr.io/railwayapp-templates/postgres-ssl:17@sha256:f79fd6806f02297f206ce01258f287e4f93faea2a6a2aaaffc24fe684417f0fb"
+      }
+    },
+    {
+      "address": "service.backend",
+      "type": "service",
+      "kind": "empty",
+      "name": "backend",
+      "source": {
+        "type": "empty",
+        "rootDirectory": "/"
+      },
+      "build": {
+        "builder": "DOCKERFILE",
+        "dockerfilePath": "backend/Dockerfile"
+      },
+      "deploy": {
+        "sleepApplication": false,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "drainingSeconds": 30,
+        "startCommand": "python -m mesto_est",
+        "preDeployCommand": [
+          "python -m alembic upgrade head"
+        ],
+        "healthcheckPath": "/ready",
+        "healthcheckTimeout": 120,
+        "numReplicas": 1
+      },
+      "variables": {
+        "APP_ENV": {
+          "type": "literal",
+          "value": "production"
+        },
+        "DEMO_MODE": {
+          "type": "literal",
+          "value": "false"
+        },
+        "DEV_AUTH_ENABLED": {
+          "type": "literal",
+          "value": "false"
+        },
+        "LOG_LEVEL": {
+          "type": "literal",
+          "value": "INFO"
+        },
+        "DATABASE_URL": {
+          "type": "reference",
+          "resource": "database.postgres",
+          "output": "DATABASE_URL"
+        },
+        "MAX_BOT_TOKEN": {
+          "type": "sharedReference",
+          "name": "MAX_BOT_TOKEN"
+        },
+        "OFFER_TTL_SECONDS": {
+          "type": "literal",
+          "value": "1200"
+        },
+        "DB_CONNECT_TIMEOUT_SECONDS": {
+          "type": "literal",
+          "value": "3"
+        },
+        "DB_POOL_TIMEOUT_SECONDS": {
+          "type": "literal",
+          "value": "2"
+        },
+        "DB_STATEMENT_TIMEOUT_MS": {
+          "type": "literal",
+          "value": "5000"
+        },
+        "READINESS_TIMEOUT_SECONDS": {
+          "type": "literal",
+          "value": "5"
+        },
+        "HOST": {
+          "type": "literal",
+          "value": "0.0.0.0"
+        },
+        "PORT": {
+          "type": "literal",
+          "value": "8000"
+        },
+        "MAX_WEBHOOK_SECRET": {
+          "type": "sharedReference",
+          "name": "MAX_WEBHOOK_SECRET"
+        },
+        "MAX_BOT_USERNAME": {
+          "type": "sharedReference",
+          "name": "MAX_BOT_USERNAME"
+        }
+      }
+    },
+    {
+      "address": "service.worker",
+      "type": "service",
+      "kind": "empty",
+      "name": "worker",
+      "source": {
+        "type": "empty",
+        "rootDirectory": "/"
+      },
+      "build": {
+        "builder": "DOCKERFILE",
+        "dockerfilePath": "backend/Dockerfile"
+      },
+      "deploy": {
+        "sleepApplication": false,
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10,
+        "drainingSeconds": 30,
+        "startCommand": "python -m mesto_est.worker",
+        "preDeployCommand": [
+          "python -m alembic current --check-heads"
+        ],
+        "numReplicas": 1
+      },
+      "variables": {
+        "APP_ENV": {
+          "type": "literal",
+          "value": "production"
+        },
+        "DEMO_MODE": {
+          "type": "literal",
+          "value": "false"
+        },
+        "DEV_AUTH_ENABLED": {
+          "type": "literal",
+          "value": "false"
+        },
+        "LOG_LEVEL": {
+          "type": "literal",
+          "value": "INFO"
+        },
+        "DATABASE_URL": {
+          "type": "reference",
+          "resource": "database.postgres",
+          "output": "DATABASE_URL"
+        },
+        "MAX_BOT_TOKEN": {
+          "type": "sharedReference",
+          "name": "MAX_BOT_TOKEN"
+        },
+        "OFFER_TTL_SECONDS": {
+          "type": "literal",
+          "value": "1200"
+        },
+        "DB_CONNECT_TIMEOUT_SECONDS": {
+          "type": "literal",
+          "value": "3"
+        },
+        "DB_POOL_TIMEOUT_SECONDS": {
+          "type": "literal",
+          "value": "2"
+        },
+        "DB_STATEMENT_TIMEOUT_MS": {
+          "type": "literal",
+          "value": "5000"
+        },
+        "READINESS_TIMEOUT_SECONDS": {
+          "type": "literal",
+          "value": "5"
+        },
+        "WORKER_MAX_ATTEMPTS": {
+          "type": "literal",
+          "value": "8"
+        },
+        "WORKER_LEASE_SECONDS": {
+          "type": "literal",
+          "value": "60"
+        },
+        "WORKER_DELIVERY_TIMEOUT_SECONDS": {
+          "type": "literal",
+          "value": "20"
+        },
+        "WORKER_BATCH_SIZE": {
+          "type": "literal",
+          "value": "20"
+        },
+        "WORKER_TICK_SECONDS": {
+          "type": "literal",
+          "value": "1"
+        }
+      }
+    }
+  ]
+}

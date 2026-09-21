@@ -1,0 +1,672 @@
+docker.io/library/python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c: Pulling from library/python
+Digest: sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+Status: Image is up to date for python@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+docker.io/library/node@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd: Pulling from library/node
+Digest: sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+Status: Image is up to date for node@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+docker.io/library/postgres@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609: Pulling from library/postgres
+Digest: sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609
+Status: Image is up to date for postgres@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609
+docker.io/library/postgres:17.9-alpine@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609
+BASE_PULL_SECONDS=9.44
+docker compose -p mesto-m11-verify-m14-release build --no-cache backend
+ Image mesto-est-local:m11 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 783B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 916B 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 ...
+
+#4 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.5s
+
+#5 docker-image://docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+#5 resolve docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32 0.1s done
+#5 CACHED
+
+#6 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#6 ...
+
+#7 [auth] library/python:pull token for registry-1.docker.io
+#7 DONE 0.0s
+
+#8 [auth] library/node:pull token for registry-1.docker.io
+#8 DONE 0.0s
+
+#9 [internal] load metadata for docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#9 ...
+
+#6 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#6 DONE 1.0s
+
+#9 [internal] load metadata for docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#9 DONE 1.0s
+
+#10 [internal] load .dockerignore
+#10 transferring context: 402B done
+#10 DONE 0.0s
+
+#11 [frontend 1/6] FROM docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#11 resolve docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd 0.0s done
+#11 DONE 0.0s
+
+#12 [runtime 1/8] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#12 resolve docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c 0.0s done
+#12 DONE 0.1s
+
+#13 [runtime 2/8] WORKDIR /app/backend
+#13 CACHED
+
+#14 [frontend 2/6] WORKDIR /build
+#14 CACHED
+
+#15 [internal] load build context
+#15 transferring context: 693.79kB 1.0s done
+#15 DONE 1.1s
+
+#16 [runtime 3/8] COPY backend/requirements-runtime.lock ./
+#16 DONE 0.1s
+
+#17 [frontend 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#17 DONE 0.1s
+
+#18 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#18 ...
+
+#19 [runtime 4/8] RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-runtime.lock     && useradd --uid 10001 --create-home app
+#19 2.748 Collecting alembic==1.20.0 (from -r requirements-runtime.lock (line 3))
+#19 3.201   Downloading alembic-1.20.0-py3-none-any.whl (268 kB)
+#19 3.687 Collecting annotated-doc==0.0.5 (from -r requirements-runtime.lock (line 9))
+#19 3.769   Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+#19 3.851 Collecting annotated-types==0.8.0 (from -r requirements-runtime.lock (line 15))
+#19 3.938   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#19 4.048 Collecting anyio==4.15.1 (from -r requirements-runtime.lock (line 21))
+#19 4.257   Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+#19 4.569 Collecting asyncpg==0.31.0 (from -r requirements-runtime.lock (line 28))
+#19 4.765   Downloading asyncpg-0.31.0-cp312-cp312-manylinux_2_28_x86_64.whl (3.5 MB)
+#19 ...
+
+#18 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#18 8.748
+#18 8.748 added 222 packages in 7s
+#18 8.752 npm notice
+#18 8.752 npm notice New major version of npm available! 11.16.0 -> 12.0.2
+#18 8.752 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.0.2
+#18 8.752 npm notice To update run: npm install -g npm@12.0.2
+#18 8.752 npm notice
+#18 DONE 9.6s
+
+#19 [runtime 4/8] RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-runtime.lock     && useradd --uid 10001 --create-home app
+#19 ...
+
+#20 [frontend 5/6] COPY frontend/ ./
+#20 DONE 4.3s
+
+#19 [runtime 4/8] RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-runtime.lock     && useradd --uid 10001 --create-home app
+#19 ...
+
+#21 [frontend 6/6] RUN npm run build
+#21 0.537
+#21 0.537 > mesto-est-miniapp@0.1.0 build
+#21 0.537 > tsc --noEmit && vite build
+#21 0.537
+#21 5.022 vite v8.3.0 building client environment for production...
+#21 5.039 transforming...
+#21 5.148 ✓ 49 modules transformed.
+#21 5.262 rendering chunks...
+#21 5.325 computing gzip size...
+#21 5.330 dist/index.html                   0.64 kB │ gzip:  0.39 kB
+#21 5.330 dist/assets/index-CoU93SSr.css    6.90 kB │ gzip:  2.28 kB
+#21 5.330 dist/assets/index-BwSgp7gq.js   273.29 kB │ gzip: 86.23 kB
+#21 5.330
+#21 5.332 ✓ built in 307ms
+#21 DONE 5.5s
+
+#19 [runtime 4/8] RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-runtime.lock     && useradd --uid 10001 --create-home app
+#19 14.15      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 358.2 kB/s eta 0:00:00
+#19 14.25 Collecting certifi==2026.7.22 (from -r requirements-runtime.lock (line 89))
+#19 14.33   Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+#19 14.66 Collecting click==8.5.0 (from -r requirements-runtime.lock (line 96))
+#19 14.73   Downloading click-8.5.0-py3-none-any.whl (125 kB)
+#19 15.06 Collecting fastapi==0.141.1 (from -r requirements-runtime.lock (line 102))
+#19 15.14   Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+#19 15.76 Collecting greenlet==3.5.6 (from -r requirements-runtime.lock (line 108))
+#19 15.84   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+#19 16.78      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 690.5 kB/s eta 0:00:00
+#19 16.87 Collecting h11==0.16.0 (from -r requirements-runtime.lock (line 191))
+#19 16.94   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#19 17.08 Collecting httpcore==1.0.9 (from -r requirements-runtime.lock (line 198))
+#19 17.16   Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#19 17.35 Collecting httpx==0.28.1 (from -r requirements-runtime.lock (line 204))
+#19 17.43   Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#19 17.62 Collecting idna==3.19 (from -r requirements-runtime.lock (line 210))
+#19 17.70   Downloading idna-3.19-py3-none-any.whl (68 kB)
+#19 17.88 Collecting mako==1.4.1 (from -r requirements-runtime.lock (line 217))
+#19 17.96   Downloading mako-1.4.1-py3-none-any.whl (80 kB)
+#19 18.21 Collecting markupsafe==3.0.3 (from -r requirements-runtime.lock (line 223))
+#19 18.29   Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#19 18.55 Collecting pydantic==2.13.5 (from -r requirements-runtime.lock (line 316))
+#19 18.62   Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+#19 20.10 Collecting pydantic-core==2.46.5 (from -r requirements-runtime.lock (line 324))
+#19 20.17   Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#19 22.33      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 986.7 kB/s eta 0:00:00
+#19 22.42 Collecting pydantic-settings==2.15.0 (from -r requirements-runtime.lock (line 448))
+#19 22.50   Downloading pydantic_settings-2.15.0-py3-none-any.whl (69 kB)
+#19 22.64 Collecting python-dotenv==1.2.3 (from -r requirements-runtime.lock (line 454))
+#19 22.71   Downloading python_dotenv-1.2.3-py3-none-any.whl (22 kB)
+#19 23.68 Collecting sqlalchemy==2.0.54 (from -r requirements-runtime.lock (line 460))
+#19 23.75   Downloading sqlalchemy-2.0.54-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+#19 26.50      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 1.3 MB/s eta 0:00:00
+#19 26.61 Collecting starlette==1.6.0 (from -r requirements-runtime.lock (line 523))
+#19 26.68   Downloading starlette-1.6.0-py3-none-any.whl (75 kB)
+#19 26.82 Collecting typing-extensions==4.16.0 (from -r requirements-runtime.lock (line 529))
+#19 26.89   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#19 27.00 Collecting typing-inspection==0.4.4 (from -r requirements-runtime.lock (line 542))
+#19 27.07   Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+#19 27.16 Collecting tzdata==2026.4 (from -r requirements-runtime.lock (line 550))
+#19 27.24   Downloading tzdata-2026.4-py2.py3-none-any.whl (347 kB)
+#19 27.55 Collecting uvicorn==0.53.0 (from -r requirements-runtime.lock (line 556))
+#19 27.62   Downloading uvicorn-0.53.0-py3-none-any.whl (87 kB)
+#19 27.79 Installing collected packages: tzdata, typing-extensions, python-dotenv, markupsafe, idna, h11, greenlet, click, certifi, asyncpg, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pydantic-core, mako, httpcore, anyio, starlette, pydantic, httpx, alembic, pydantic-settings, fastapi
+#19 32.58 Successfully installed alembic-1.20.0 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.15.1 asyncpg-0.31.0 certifi-2026.7.22 click-8.5.0 fastapi-0.141.1 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.19 mako-1.4.1 markupsafe-3.0.3 pydantic-2.13.5 pydantic-core-2.46.5 pydantic-settings-2.15.0 python-dotenv-1.2.3 sqlalchemy-2.0.54 starlette-1.6.0 typing-extensions-4.16.0 typing-inspection-0.4.4 tzdata-2026.4 uvicorn-0.53.0
+#19 32.58 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#19 33.00
+#19 33.00 [notice] A new release of pip is available: 25.0.1 -> 26.2.1
+#19 33.00 [notice] To update, run: pip install --upgrade pip
+#19 DONE 33.6s
+
+#22 [runtime 5/8] COPY backend/alembic.ini ./
+#22 DONE 0.1s
+
+#23 [runtime 6/8] COPY backend/migrations ./migrations
+#23 DONE 0.1s
+
+#24 [runtime 7/8] COPY backend/src ./src
+#24 DONE 0.1s
+
+#25 [runtime 8/8] COPY --from=frontend /build/dist /app/frontend/dist
+#25 DONE 0.1s
+
+#26 exporting to image
+#26 exporting layers
+#26 exporting layers 2.8s done
+#26 exporting manifest sha256:72fd61db0a4323c0425b0d7a90afd96d5782064be30671010a8ef8fa80f3dcb3 0.0s done
+#26 exporting config sha256:20c8a4d163ecb5315499f4dbb80da2142eb0cec451dbc6a43f11d14eedb42aee 0.0s done
+#26 exporting attestation manifest sha256:3b10b091616b65cfe7fd1a745a8a5f892bc9fe4063105957ecefdae38565e82d
+#26 exporting attestation manifest sha256:3b10b091616b65cfe7fd1a745a8a5f892bc9fe4063105957ecefdae38565e82d 0.1s done
+#26 exporting manifest list sha256:6b77b350779c4f8b457f6fc65eb6ddd54a441b2c0d48f59ce4d76759337ca06c 0.0s done
+#26 naming to docker.io/library/mesto-est-local:m11 done
+#26 unpacking to docker.io/library/mesto-est-local:m11
+#26 unpacking to docker.io/library/mesto-est-local:m11 0.9s done
+#26 DONE 4.0s
+
+#27 resolving provenance for metadata file
+#27 DONE 0.1s
+ Image mesto-est-local:m11 Built
+COLD_BUILD_SECONDS=47.45
+PASS: Cold build <= 300 seconds
+docker compose -p mesto-m11-verify-m14-release build backend
+ Image mesto-est-local:m11 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 759B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 916B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.8s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+#4 resolve docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#5 DONE 0.1s
+
+#6 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 402B done
+#7 DONE 0.0s
+
+#8 [frontend 1/6] FROM docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#8 resolve docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd 0.0s done
+#8 DONE 0.0s
+
+#9 [runtime 1/8] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#9 resolve docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c 0.0s done
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 617.78kB 0.5s done
+#10 DONE 0.5s
+
+#11 [runtime 7/8] COPY backend/src ./src
+#11 CACHED
+
+#12 [frontend 2/6] WORKDIR /build
+#12 CACHED
+
+#13 [frontend 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#13 CACHED
+
+#14 [runtime 4/8] RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-runtime.lock     && useradd --uid 10001 --create-home app
+#14 CACHED
+
+#15 [frontend 6/6] RUN npm run build
+#15 CACHED
+
+#16 [runtime 2/8] WORKDIR /app/backend
+#16 CACHED
+
+#17 [runtime 3/8] COPY backend/requirements-runtime.lock ./
+#17 CACHED
+
+#18 [frontend 5/6] COPY frontend/ ./
+#18 CACHED
+
+#19 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#19 CACHED
+
+#20 [runtime 5/8] COPY backend/alembic.ini ./
+#20 CACHED
+
+#21 [runtime 6/8] COPY backend/migrations ./migrations
+#21 CACHED
+
+#22 [runtime 8/8] COPY --from=frontend /build/dist /app/frontend/dist
+#22 CACHED
+
+#23 exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:72fd61db0a4323c0425b0d7a90afd96d5782064be30671010a8ef8fa80f3dcb3 done
+#23 exporting config sha256:20c8a4d163ecb5315499f4dbb80da2142eb0cec451dbc6a43f11d14eedb42aee
+#23 exporting config sha256:20c8a4d163ecb5315499f4dbb80da2142eb0cec451dbc6a43f11d14eedb42aee done
+#23 exporting attestation manifest sha256:15846d444d9486ba9bdc18e3cc91fd8096e2d5bb7812f5a4a37155c0fe42e93e 0.0s done
+#23 exporting manifest list sha256:62b6589f8770d0de5482045d5d69e88c8a137d170e9a670ba9347773e4df4037 0.0s done
+#23 naming to docker.io/library/mesto-est-local:m11 done
+#23 unpacking to docker.io/library/mesto-est-local:m11
+#23 unpacking to docker.io/library/mesto-est-local:m11 0.0s done
+#23 DONE 0.2s
+
+#24 resolving provenance for metadata file
+#24 DONE 0.0s
+ Image mesto-est-local:m11 Built
+WARM_BUILD_SECONDS=4.72
+docker compose -p mesto-m11-verify-m14-release up --build -d --wait --wait-timeout 120
+ Image mesto-est-local:m11 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 759B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 916B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.4s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+#4 resolve docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 402B done
+#7 DONE 0.0s
+
+#8 [runtime 1/8] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#8 resolve docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c 0.0s done
+#8 DONE 0.0s
+
+#9 [frontend 1/6] FROM docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#9 resolve docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd 0.0s done
+#9 DONE 0.1s
+
+#10 [internal] load build context
+#10 transferring context: 617.78kB 0.5s done
+#10 DONE 0.5s
+
+#11 [frontend 6/6] RUN npm run build
+#11 CACHED
+
+#12 [frontend 5/6] COPY frontend/ ./
+#12 CACHED
+
+#13 [runtime 2/8] WORKDIR /app/backend
+#13 CACHED
+
+#14 [runtime 4/8] RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-runtime.lock     && useradd --uid 10001 --create-home app
+#14 CACHED
+
+#15 [runtime 7/8] COPY backend/src ./src
+#15 CACHED
+
+#16 [frontend 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#16 CACHED
+
+#17 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#17 CACHED
+
+#18 [runtime 6/8] COPY backend/migrations ./migrations
+#18 CACHED
+
+#19 [frontend 2/6] WORKDIR /build
+#19 CACHED
+
+#20 [runtime 3/8] COPY backend/requirements-runtime.lock ./
+#20 CACHED
+
+#21 [runtime 5/8] COPY backend/alembic.ini ./
+#21 CACHED
+
+#22 [runtime 8/8] COPY --from=frontend /build/dist /app/frontend/dist
+#22 CACHED
+
+#23 exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:72fd61db0a4323c0425b0d7a90afd96d5782064be30671010a8ef8fa80f3dcb3 done
+#23 exporting config sha256:20c8a4d163ecb5315499f4dbb80da2142eb0cec451dbc6a43f11d14eedb42aee done
+#23 exporting attestation manifest sha256:b963fb77216510a50f290b6ee135d40be77d11e9f8efdbd0e3961ac2c7f7fea6 0.0s done
+#23 exporting manifest list sha256:cf34e92081a6d5dac7ad5d5ef3fd627e28839b23f950cd4d1dc92443c8741580 0.0s done
+#23 naming to docker.io/library/mesto-est-local:m11
+#23 naming to docker.io/library/mesto-est-local:m11 done
+#23 unpacking to docker.io/library/mesto-est-local:m11 0.0s done
+#23 DONE 0.2s
+
+#24 resolving provenance for metadata file
+#24 DONE 0.0s
+ Image mesto-est-local:m11 Built
+ Network mesto-m11-verify-m14-release_default Creating
+ Network mesto-m11-verify-m14-release_default Created
+ Volume mesto-m11-verify-m14-release_postgres-data Creating
+ Volume mesto-m11-verify-m14-release_postgres-data Created
+ Container mesto-m11-verify-m14-release-postgres-1 Creating
+ Container mesto-m11-verify-m14-release-postgres-1 Created
+ Container mesto-m11-verify-m14-release-migrate-1 Creating
+ Container mesto-m11-verify-m14-release-migrate-1 Created
+ Container mesto-m11-verify-m14-release-demo-1 Creating
+ Container mesto-m11-verify-m14-release-demo-1 Created
+ Container mesto-m11-verify-m14-release-backend-1 Creating
+ Container mesto-m11-verify-m14-release-worker-1 Creating
+ Container mesto-m11-verify-m14-release-worker-1 Created
+ Container mesto-m11-verify-m14-release-backend-1 Created
+ Container mesto-m11-verify-m14-release-postgres-1 Starting
+ Container mesto-m11-verify-m14-release-postgres-1 Started
+ Container mesto-m11-verify-m14-release-postgres-1 Waiting
+ Container mesto-m11-verify-m14-release-postgres-1 Healthy
+ Container mesto-m11-verify-m14-release-migrate-1 Starting
+ Container mesto-m11-verify-m14-release-migrate-1 Started
+ Container mesto-m11-verify-m14-release-migrate-1 Waiting
+ Container mesto-m11-verify-m14-release-migrate-1 Exited
+ Container mesto-m11-verify-m14-release-demo-1 Starting
+ Container mesto-m11-verify-m14-release-demo-1 Started
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-backend-1 Starting
+ Container mesto-m11-verify-m14-release-worker-1 Starting
+ Container mesto-m11-verify-m14-release-worker-1 Started
+ Container mesto-m11-verify-m14-release-backend-1 Started
+ Container mesto-m11-verify-m14-release-postgres-1 Waiting
+ Container mesto-m11-verify-m14-release-migrate-1 Waiting
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-backend-1 Waiting
+ Container mesto-m11-verify-m14-release-worker-1 Waiting
+ Container mesto-m11-verify-m14-release-worker-1 Healthy
+ Container mesto-m11-verify-m14-release-migrate-1 Exited
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-postgres-1 Healthy
+ Container mesto-m11-verify-m14-release-backend-1 Healthy
+PASS: health
+PASS: ready
+PASS: miniapp/
+docker compose -p mesto-m11-verify-m14-release exec -T backend python -m alembic current
+0003_worker (head)
+PASS: Initial seed A confirmed / B waiting
+docker compose -p mesto-m11-verify-m14-release exec -T backend python -m mesto_est.demo scenario
+{"organization_id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b", "run_id": "5a363bbe-4d57-4eaf-905f-e2db43b3f52c", "session_id": "bbfd89eb-0c3e-524b-93dc-00921c2cdd2b", "confirmed": 1, "waiting": 0, "active_offers": 0, "checked_in": 1, "duplicate_checkin_reused": true}
+PASS: Main domain scenario
+docker compose -p mesto-m11-verify-m14-release restart postgres backend worker
+ Container mesto-m11-verify-m14-release-worker-1 Restarting
+ Container mesto-m11-verify-m14-release-backend-1 Restarting
+ Container mesto-m11-verify-m14-release-postgres-1 Restarting
+ Container mesto-m11-verify-m14-release-postgres-1 Started
+ Container mesto-m11-verify-m14-release-backend-1 Started
+ Container mesto-m11-verify-m14-release-worker-1 Started
+docker compose -p mesto-m11-verify-m14-release up -d --wait --wait-timeout 120
+ Container mesto-m11-verify-m14-release-postgres-1 Running
+ Container mesto-m11-verify-m14-release-worker-1 Running
+ Container mesto-m11-verify-m14-release-backend-1 Running
+ Container mesto-m11-verify-m14-release-postgres-1 Waiting
+ Container mesto-m11-verify-m14-release-postgres-1 Healthy
+ Container mesto-m11-verify-m14-release-migrate-1 Starting
+ Container mesto-m11-verify-m14-release-migrate-1 Started
+ Container mesto-m11-verify-m14-release-migrate-1 Waiting
+ Container mesto-m11-verify-m14-release-migrate-1 Exited
+ Container mesto-m11-verify-m14-release-demo-1 Starting
+ Container mesto-m11-verify-m14-release-demo-1 Started
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-postgres-1 Waiting
+ Container mesto-m11-verify-m14-release-migrate-1 Waiting
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-backend-1 Waiting
+ Container mesto-m11-verify-m14-release-worker-1 Waiting
+ Container mesto-m11-verify-m14-release-migrate-1 Exited
+ Container mesto-m11-verify-m14-release-worker-1 Healthy
+ Container mesto-m11-verify-m14-release-backend-1 Healthy
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-postgres-1 Healthy
+PASS: Restart persistence
+PASS: Booking/pass/check-in/outbox rows preserved after restart
+docker compose -p mesto-m11-verify-m14-release exec -T backend python -m mesto_est.demo reset --organization 3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b --run-id 55b27958-e8ab-474c-9d51-1bb57c5a4da6
+{"organization_id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b", "run_id": "55b27958-e8ab-474c-9d51-1bb57c5a4da6", "session_id": "6b3a6a26-f903-5e2b-b8f8-c3f3330e2d0f"}
+PASS: Safe demo reset
+docker compose -p mesto-m11-verify-m14-release down
+ Container mesto-m11-verify-m14-release-backend-1 Stopping
+ Container mesto-m11-verify-m14-release-worker-1 Stopping
+ Container mesto-m11-verify-m14-release-backend-1 Stopped
+ Container mesto-m11-verify-m14-release-backend-1 Removing
+ Container mesto-m11-verify-m14-release-backend-1 Removed
+ Container mesto-m11-verify-m14-release-worker-1 Stopped
+ Container mesto-m11-verify-m14-release-worker-1 Removing
+ Container mesto-m11-verify-m14-release-worker-1 Removed
+ Container mesto-m11-verify-m14-release-demo-1 Stopping
+ Container mesto-m11-verify-m14-release-demo-1 Stopped
+ Container mesto-m11-verify-m14-release-demo-1 Removing
+ Container mesto-m11-verify-m14-release-demo-1 Removed
+ Container mesto-m11-verify-m14-release-migrate-1 Stopping
+ Container mesto-m11-verify-m14-release-migrate-1 Stopped
+ Container mesto-m11-verify-m14-release-migrate-1 Removing
+ Container mesto-m11-verify-m14-release-migrate-1 Removed
+ Container mesto-m11-verify-m14-release-postgres-1 Stopping
+ Container mesto-m11-verify-m14-release-postgres-1 Stopped
+ Container mesto-m11-verify-m14-release-postgres-1 Removing
+ Container mesto-m11-verify-m14-release-postgres-1 Removed
+ Network mesto-m11-verify-m14-release_default Removing
+ Network mesto-m11-verify-m14-release_default Removed
+docker compose -p mesto-m11-verify-m14-release up --build -d --wait --wait-timeout 120
+ Image mesto-est-local:m11 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 759B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 916B done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.9s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32
+#4 resolve docker.io/docker/dockerfile:1@sha256:ecfaec9ed6d810b56388c508f4121597bfbba70d41a6dfeee4d8cad5f295fc32 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 402B done
+#7 DONE 0.0s
+
+#8 [runtime 1/8] FROM docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c
+#8 resolve docker.io/library/python:3.12.12-slim-bookworm@sha256:593bd06efe90efa80dc4eee3948be7c0fde4134606dd40d8dd8dbcade98e669c 0.0s done
+#8 DONE 0.1s
+
+#9 [frontend 1/6] FROM docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd
+#9 resolve docker.io/library/node:24.18.0-alpine@sha256:a0b9bf06e4e6193cf7a0f58816cc935ff8c2a908f81e6f1a95432d679c54fbfd 0.0s done
+#9 DONE 0.1s
+
+#10 [internal] load build context
+#10 transferring context: 617.78kB 0.6s done
+#10 DONE 0.6s
+
+#11 [frontend 2/6] WORKDIR /build
+#11 CACHED
+
+#12 [frontend 3/6] COPY frontend/package.json frontend/package-lock.json ./
+#12 CACHED
+
+#13 [frontend 5/6] COPY frontend/ ./
+#13 CACHED
+
+#14 [runtime 2/8] WORKDIR /app/backend
+#14 CACHED
+
+#15 [runtime 4/8] RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements-runtime.lock     && useradd --uid 10001 --create-home app
+#15 CACHED
+
+#16 [runtime 6/8] COPY backend/migrations ./migrations
+#16 CACHED
+
+#17 [runtime 7/8] COPY backend/src ./src
+#17 CACHED
+
+#18 [frontend 6/6] RUN npm run build
+#18 CACHED
+
+#19 [runtime 3/8] COPY backend/requirements-runtime.lock ./
+#19 CACHED
+
+#20 [runtime 5/8] COPY backend/alembic.ini ./
+#20 CACHED
+
+#21 [frontend 4/6] RUN npm ci --no-audit --no-fund
+#21 CACHED
+
+#22 [runtime 8/8] COPY --from=frontend /build/dist /app/frontend/dist
+#22 CACHED
+
+#23 exporting to image
+#23 exporting layers done
+#23 exporting manifest sha256:72fd61db0a4323c0425b0d7a90afd96d5782064be30671010a8ef8fa80f3dcb3 done
+#23 exporting config sha256:20c8a4d163ecb5315499f4dbb80da2142eb0cec451dbc6a43f11d14eedb42aee done
+#23 exporting attestation manifest sha256:3aab80782e5306faa9506c7d756472f300bb3fc6af4f440054f765430859276e 0.0s done
+#23 exporting manifest list sha256:6c16e76c06b01a713170869771f4f6969ef36531e2118e6fdb827c9aa87c295d 0.0s done
+#23 naming to docker.io/library/mesto-est-local:m11
+#23 naming to docker.io/library/mesto-est-local:m11 done
+#23 unpacking to docker.io/library/mesto-est-local:m11 0.0s done
+#23 DONE 0.2s
+
+#24 resolving provenance for metadata file
+#24 DONE 0.0s
+ Image mesto-est-local:m11 Built
+ Network mesto-m11-verify-m14-release_default Creating
+ Network mesto-m11-verify-m14-release_default Created
+ Container mesto-m11-verify-m14-release-postgres-1 Creating
+ Container mesto-m11-verify-m14-release-postgres-1 Created
+ Container mesto-m11-verify-m14-release-migrate-1 Creating
+ Container mesto-m11-verify-m14-release-migrate-1 Created
+ Container mesto-m11-verify-m14-release-demo-1 Creating
+ Container mesto-m11-verify-m14-release-demo-1 Created
+ Container mesto-m11-verify-m14-release-worker-1 Creating
+ Container mesto-m11-verify-m14-release-backend-1 Creating
+ Container mesto-m11-verify-m14-release-worker-1 Created
+ Container mesto-m11-verify-m14-release-backend-1 Created
+ Container mesto-m11-verify-m14-release-postgres-1 Starting
+ Container mesto-m11-verify-m14-release-postgres-1 Started
+ Container mesto-m11-verify-m14-release-postgres-1 Waiting
+ Container mesto-m11-verify-m14-release-postgres-1 Healthy
+ Container mesto-m11-verify-m14-release-migrate-1 Starting
+ Container mesto-m11-verify-m14-release-migrate-1 Started
+ Container mesto-m11-verify-m14-release-migrate-1 Waiting
+ Container mesto-m11-verify-m14-release-migrate-1 Exited
+ Container mesto-m11-verify-m14-release-demo-1 Starting
+ Container mesto-m11-verify-m14-release-demo-1 Started
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-backend-1 Starting
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-worker-1 Starting
+ Container mesto-m11-verify-m14-release-worker-1 Started
+ Container mesto-m11-verify-m14-release-backend-1 Started
+ Container mesto-m11-verify-m14-release-demo-1 Waiting
+ Container mesto-m11-verify-m14-release-backend-1 Waiting
+ Container mesto-m11-verify-m14-release-worker-1 Waiting
+ Container mesto-m11-verify-m14-release-postgres-1 Waiting
+ Container mesto-m11-verify-m14-release-migrate-1 Waiting
+ Container mesto-m11-verify-m14-release-worker-1 Healthy
+ Container mesto-m11-verify-m14-release-migrate-1 Exited
+ Container mesto-m11-verify-m14-release-postgres-1 Healthy
+ Container mesto-m11-verify-m14-release-demo-1 Exited
+ Container mesto-m11-verify-m14-release-backend-1 Healthy
+PASS: Second start preserves seed
+PASS: Booking/pass/check-in/outbox rows preserved after down/up
+PASS: Worker running without crash restart
+docker compose -p mesto-m11-verify-m14-release ps -a
+NAME                                      IMAGE                                                                                          COMMAND                  SERVICE    CREATED          STATUS                      PORTS
+mesto-m11-verify-m14-release-backend-1    mesto-est-local:m11                                                                            "python -m mesto_est"    backend    21 seconds ago   Up 13 seconds (healthy)     127.0.0.1:8000->8000/tcp
+mesto-m11-verify-m14-release-demo-1       mesto-est-local:m11                                                                            "python -m mesto_est…"   demo       21 seconds ago   Exited (0) 13 seconds ago
+mesto-m11-verify-m14-release-migrate-1    mesto-est-local:m11                                                                            "python -m alembic u…"   migrate    21 seconds ago   Exited (0) 15 seconds ago
+mesto-m11-verify-m14-release-postgres-1   postgres:17.9-alpine@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609   "docker-entrypoint.s…"   postgres   22 seconds ago   Up 20 seconds (healthy)     5432/tcp
+mesto-m11-verify-m14-release-worker-1     mesto-est-local:m11                                                                            "python -m mesto_est…"   worker     21 seconds ago   Up 13 seconds               8000/tcp
+docker compose -p mesto-m11-verify-m14-release down
+ Container mesto-m11-verify-m14-release-backend-1 Stopping
+ Container mesto-m11-verify-m14-release-worker-1 Stopping
+ Container mesto-m11-verify-m14-release-backend-1 Stopped
+ Container mesto-m11-verify-m14-release-backend-1 Removing
+ Container mesto-m11-verify-m14-release-backend-1 Removed
+ Container mesto-m11-verify-m14-release-worker-1 Stopped
+ Container mesto-m11-verify-m14-release-worker-1 Removing
+ Container mesto-m11-verify-m14-release-worker-1 Removed
+ Container mesto-m11-verify-m14-release-demo-1 Stopping
+ Container mesto-m11-verify-m14-release-demo-1 Stopped
+ Container mesto-m11-verify-m14-release-demo-1 Removing
+ Container mesto-m11-verify-m14-release-demo-1 Removed
+ Container mesto-m11-verify-m14-release-migrate-1 Stopping
+ Container mesto-m11-verify-m14-release-migrate-1 Stopped
+ Container mesto-m11-verify-m14-release-migrate-1 Removing
+ Container mesto-m11-verify-m14-release-migrate-1 Removed
+ Container mesto-m11-verify-m14-release-postgres-1 Stopping
+ Container mesto-m11-verify-m14-release-postgres-1 Stopped
+ Container mesto-m11-verify-m14-release-postgres-1 Removing
+ Container mesto-m11-verify-m14-release-postgres-1 Removed
+ Network mesto-m11-verify-m14-release_default Removing
+ Network mesto-m11-verify-m14-release_default Removed
+Volume retained for inspection: project mesto-m11-verify-m14-release (no down -v used).

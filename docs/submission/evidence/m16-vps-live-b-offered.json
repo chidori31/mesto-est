@@ -1,0 +1,37 @@
+{
+  "offers": [
+    {
+      "id": "PRIVATE-LIVE-REF-010",
+      "role": "B",
+      "status": "ACTIVE",
+      "expires_at": "2026-09-19T09:54:41.204562+00:00"
+    }
+  ],
+  "status": "FULL",
+  "is_demo": true,
+  "bookings": [
+    {
+      "id": "PRIVATE-LIVE-REF-008",
+      "role": "A",
+      "status": "CANCELLED",
+      "pass_count": 1,
+      "checkin_count": 0
+    }
+  ],
+  "capacity": 1,
+  "waitlist": [
+    {
+      "id": "PRIVATE-LIVE-REF-019",
+      "role": "B",
+      "status": "OFFERED"
+    }
+  ],
+  "starts_at": "2026-09-22T09:30:00+00:00",
+  "session_id": "PRIVATE-LIVE-REF-002",
+  "observed_at": "2026-09-19T09:35:32.370223+00:00",
+  "a_identity_unambiguous": true,
+  "participation_time_open": true,
+  "stage": "Real bot: A cancelled; B offered the released place; accept pending",
+  "verification": "PASS for cancellation and offer state; not confirmed participation B",
+  "public_edition_note": "M17 redacts machine paths and live object/request IDs. PRIVATE-LIVE-REF labels are not API inputs. Verification outcomes/timestamps are preserved."
+}

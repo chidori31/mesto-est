@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "baseline": "work/m16/baseline.json recorded before M16",
+  "protected_files_compared": 146,
+  "changed_protected_files": [],
+  "added_application_files": [],
+  "earlier_M16_runtime_helper_unchanged_from_uploaded_manifest": [
+    "scripts/start_local_max.py"
+  ],
+  "public_files_secret_scanned": 286,
+  "actual_configured_secrets_and_supplied_ssh_password": "NO MATCHES",
+  "limitation": "Exact-value scan is not proof against every unknown secret; private directories excluded from public source."
+}

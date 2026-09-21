@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-09-18T21:12:48+00:00",
+  "database_summary": [
+    "migration|0003_worker",
+    "inbox|bot_started|DONE|1",
+    "inbox|message_callback|DONE|1",
+    "inbox|message_created|DONE|2",
+    "outbox|SENT|5",
+    "users|1",
+    "session|FULL|1",
+    "booking|CONFIRMED|1",
+    "pass|1",
+    "checkin|0"
+  ],
+  "real_incoming_webhook": "PASS",
+  "human_acknowledgement": "User confirmed start instruction and /status empty-state reply in MAX.",
+  "booking_evidence": "One real callback completed; one CONFIRMED booking and one pass persisted.",
+  "miniapp_attachment": "EXTERNAL INPUT REQUIRED — bot owner is the MAX developer team; user has no access in MAX Business.",
+  "init_data_real": "NOT VERIFIED",
+  "multi_user_e2e": "NOT VERIFIED",
+  "mobile_and_web_separately": "NOT VERIFIED",
+  "check_in_live": "NOT VERIFIED"
+}

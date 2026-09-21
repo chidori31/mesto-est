@@ -1,0 +1,2187 @@
+{
+  "revision": "0002_domain",
+  "postgresql": "17.11",
+  "tables": {
+    "alembic_version": {
+      "columns": [
+        {
+          "name": "version_num",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "version_num"
+        ],
+        "name": "alembic_version_pkc",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "checks": [],
+      "indexes": []
+    },
+    "notification_outbox": {
+      "columns": [
+        {
+          "name": "kind",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "aggregate_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "recipient_user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "dedupe_key",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "default": "'PENDING'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "external_message_id",
+          "type": "VARCHAR(200)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "attempts",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "0",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "next_attempt_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "lease_until",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "claim_token",
+          "type": "UUID",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "last_error_code",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_notification_outbox",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_notification_outbox_recipient_user_id_max_user",
+          "constrained_columns": [
+            "recipient_user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "max_user",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "dedupe_key"
+          ],
+          "name": "uq_outbox_dedupe",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_notification_outbox_attempts_nonnegative",
+          "sqltext": "attempts >= 0",
+          "comment": null
+        },
+        {
+          "name": "ck_notification_outbox_lease_consistent",
+          "sqltext": "status::text = 'PROCESSING'::text AND lease_until IS NOT NULL AND claim_token IS NOT NULL OR status::text <> 'PROCESSING'::text AND lease_until IS NULL AND claim_token IS NULL",
+          "comment": null
+        },
+        {
+          "name": "ck_notification_outbox_outbox_status",
+          "sqltext": "status::text = ANY (ARRAY['PENDING'::character varying, 'PROCESSING'::character varying, 'SENT'::character varying, 'FAILED'::character varying, 'SUPPRESSED'::character varying]::text[])",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_outbox_due",
+          "unique": false,
+          "column_names": [
+            "next_attempt_at",
+            "id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = 'PENDING'::text)",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_outbox_lease",
+          "unique": false,
+          "column_names": [
+            "lease_until",
+            "id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = 'PROCESSING'::text)",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_outbox_dedupe",
+          "unique": true,
+          "column_names": [
+            "dedupe_key"
+          ],
+          "duplicates_constraint": "uq_outbox_dedupe",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "webhook_inbox": {
+      "columns": [
+        {
+          "name": "delivery_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "normalized_event",
+          "type": "JSONB",
+          "nullable": false,
+          "default": "'{}'::jsonb",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "default": "'PENDING'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "attempts",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": "0",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "next_attempt_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "lease_until",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "claim_token",
+          "type": "UUID",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "last_error_code",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_webhook_inbox",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "delivery_hash"
+          ],
+          "name": "uq_inbox_delivery_hash",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_webhook_inbox_attempts_nonnegative",
+          "sqltext": "attempts >= 0",
+          "comment": null
+        },
+        {
+          "name": "ck_webhook_inbox_event_object",
+          "sqltext": "jsonb_typeof(normalized_event) = 'object'::text",
+          "comment": null
+        },
+        {
+          "name": "ck_webhook_inbox_hash_format",
+          "sqltext": "delivery_hash::text ~ '^[0-9a-f]{64}$'::text",
+          "comment": null
+        },
+        {
+          "name": "ck_webhook_inbox_inbox_status",
+          "sqltext": "status::text = ANY (ARRAY['PENDING'::character varying, 'PROCESSING'::character varying, 'DONE'::character varying, 'FAILED'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_webhook_inbox_lease_consistent",
+          "sqltext": "status::text = 'PROCESSING'::text AND lease_until IS NOT NULL AND claim_token IS NOT NULL OR status::text <> 'PROCESSING'::text AND lease_until IS NULL AND claim_token IS NULL",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_inbox_due",
+          "unique": false,
+          "column_names": [
+            "next_attempt_at",
+            "id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = 'PENDING'::text)",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_inbox_lease",
+          "unique": false,
+          "column_names": [
+            "lease_until",
+            "id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = 'PROCESSING'::text)",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_inbox_delivery_hash",
+          "unique": true,
+          "column_names": [
+            "delivery_hash"
+          ],
+          "duplicates_constraint": "uq_inbox_delivery_hash",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "max_user": {
+      "columns": [
+        {
+          "name": "max_user_id",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "bot_started_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "delivery_state",
+          "type": "VARCHAR(11)",
+          "nullable": false,
+          "default": "'UNKNOWN'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_max_user",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "max_user_id"
+          ],
+          "name": "uq_max_user_max_user_id",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_max_user_delivery_state",
+          "sqltext": "delivery_state::text = ANY (ARRAY['UNKNOWN'::character varying, 'REACHABLE'::character varying, 'UNREACHABLE'::character varying]::text[])",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_max_user_max_user_id",
+          "unique": true,
+          "column_names": [
+            "max_user_id"
+          ],
+          "duplicates_constraint": "uq_max_user_max_user_id",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "audit_log": {
+      "columns": [
+        {
+          "name": "event_type",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "aggregate_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "actor_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "occurred_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "correlation_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "metadata",
+          "type": "JSONB",
+          "nullable": false,
+          "default": "'{}'::jsonb",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_audit_log",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_audit_log_actor_id_max_user",
+          "constrained_columns": [
+            "actor_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "max_user",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "checks": [
+        {
+          "name": "ck_audit_log_metadata_object",
+          "sqltext": "jsonb_typeof(metadata) = 'object'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_audit_aggregate_time",
+          "unique": false,
+          "column_names": [
+            "aggregate_id",
+            "occurred_at",
+            "id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "command_receipt": {
+      "columns": [
+        {
+          "name": "actor_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "command_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "action",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "request_hash",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "resource_type",
+          "type": "VARCHAR(14)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "resource_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_command_receipt",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_command_receipt_actor_id_max_user",
+          "constrained_columns": [
+            "actor_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "max_user",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "actor_id",
+            "command_id"
+          ],
+          "name": "uq_receipt_actor_command",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_command_receipt_hash_format",
+          "sqltext": "request_hash::text ~ '^[0-9a-f]{64}$'::text",
+          "comment": null
+        },
+        {
+          "name": "ck_command_receipt_resource_type",
+          "sqltext": "resource_type::text = ANY (ARRAY['SESSION'::character varying, 'BOOKING'::character varying, 'WAITLIST_ENTRY'::character varying, 'OFFER'::character varying, 'PASS'::character varying]::text[])",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_receipt_actor_command",
+          "unique": true,
+          "column_names": [
+            "actor_id",
+            "command_id"
+          ],
+          "duplicates_constraint": "uq_receipt_actor_command",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "organization": {
+      "columns": [
+        {
+          "name": "name",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "is_demo",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "false",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "demo_run_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_organization",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [],
+      "unique_constraints": [],
+      "checks": [],
+      "indexes": []
+    },
+    "organizer_membership": {
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "role",
+          "type": "VARCHAR(11)",
+          "nullable": false,
+          "default": "'COORDINATOR'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "active",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "true",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_organizer_membership",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_organizer_membership_organization_id_organization",
+          "constrained_columns": [
+            "organization_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "organization",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_organizer_membership_user_id_max_user",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "max_user",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "organization_id",
+            "user_id"
+          ],
+          "name": "uq_membership_org_user",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_organizer_membership_membership_role",
+          "sqltext": "role::text = 'COORDINATOR'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_membership_org_user",
+          "unique": true,
+          "column_names": [
+            "organization_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_membership_org_user",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "venue": {
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "address",
+          "type": "TEXT",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "timezone",
+          "type": "VARCHAR(64)",
+          "nullable": false,
+          "default": "'Europe/Moscow'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_venue",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_venue_organization_id_organization",
+          "constrained_columns": [
+            "organization_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "organization",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "id",
+            "organization_id"
+          ],
+          "name": "uq_venue_tenant",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [],
+      "indexes": [
+        {
+          "name": "uq_venue_tenant",
+          "unique": true,
+          "column_names": [
+            "id",
+            "organization_id"
+          ],
+          "duplicates_constraint": "uq_venue_tenant",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "event_session": {
+      "columns": [
+        {
+          "name": "organization_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "venue_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "title",
+          "type": "VARCHAR(200)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "''::text",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "instructions",
+          "type": "TEXT",
+          "nullable": false,
+          "default": "''::text",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "starts_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "ends_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "capacity",
+          "type": "INTEGER",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "waitlist_enabled",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "true",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(9)",
+          "nullable": false,
+          "default": "'DRAFT'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "is_demo",
+          "type": "BOOLEAN",
+          "nullable": false,
+          "default": "false",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "demo_run_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_event_session",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_event_session_organization_id_organization",
+          "constrained_columns": [
+            "organization_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "organization",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_session_venue_tenant",
+          "constrained_columns": [
+            "venue_id",
+            "organization_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "venue",
+          "referred_columns": [
+            "id",
+            "organization_id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "checks": [
+        {
+          "name": "ck_event_session_capacity_positive",
+          "sqltext": "capacity > 0",
+          "comment": null
+        },
+        {
+          "name": "ck_event_session_session_status",
+          "sqltext": "status::text = ANY (ARRAY['DRAFT'::character varying, 'OPEN'::character varying, 'FULL'::character varying, 'CANCELLED'::character varying, 'COMPLETED'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_event_session_time_order",
+          "sqltext": "ends_at > starts_at",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_session_org_starts",
+          "unique": false,
+          "column_names": [
+            "organization_id",
+            "starts_at",
+            "id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "waitlist_entry": {
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(9)",
+          "nullable": false,
+          "default": "'WAITING'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "joined_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "queue_seq",
+          "type": "BIGINT",
+          "nullable": false,
+          "default": null,
+          "autoincrement": true,
+          "comment": null,
+          "identity": {
+            "always": true,
+            "start": 1,
+            "increment": 1,
+            "minvalue": 1,
+            "maxvalue": 9223372036854775807,
+            "cache": 1,
+            "cycle": false
+          }
+        },
+        {
+          "name": "left_reason",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_waitlist_entry",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_waitlist_entry_session_id_event_session",
+          "constrained_columns": [
+            "session_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "event_session",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_waitlist_entry_user_id_max_user",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "max_user",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "queue_seq"
+          ],
+          "name": "uq_waitlist_entry_queue_seq",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "id",
+            "session_id",
+            "user_id"
+          ],
+          "name": "uq_waitlist_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_waitlist_entry_waitlist_status",
+          "sqltext": "status::text = ANY (ARRAY['WAITING'::character varying, 'OFFERED'::character varying, 'FULFILLED'::character varying, 'LEFT'::character varying]::text[])",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_waitlist_fifo",
+          "unique": false,
+          "column_names": [
+            "session_id",
+            "joined_at",
+            "queue_seq"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = 'WAITING'::text)",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_waitlist_active",
+          "unique": true,
+          "column_names": [
+            "session_id",
+            "user_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = ANY ((ARRAY['WAITING'::character varying, 'OFFERED'::character varying])::text[]))",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_waitlist_entry_queue_seq",
+          "unique": true,
+          "column_names": [
+            "queue_seq"
+          ],
+          "duplicates_constraint": "uq_waitlist_entry_queue_seq",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_waitlist_owner",
+          "unique": true,
+          "column_names": [
+            "id",
+            "session_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_waitlist_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "offer": {
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "waitlist_entry_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(9)",
+          "nullable": false,
+          "default": "'ACTIVE'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "expires_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "accepted_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_offer",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_offer_entry_owner",
+          "constrained_columns": [
+            "waitlist_entry_id",
+            "session_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "waitlist_entry",
+          "referred_columns": [
+            "id",
+            "session_id",
+            "user_id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "waitlist_entry_id"
+          ],
+          "name": "uq_offer_entry",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "id",
+            "session_id",
+            "user_id"
+          ],
+          "name": "uq_offer_owner",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_offer_accepted_timestamp",
+          "sqltext": "(status::text = 'ACCEPTED'::text) = (accepted_at IS NOT NULL)",
+          "comment": null
+        },
+        {
+          "name": "ck_offer_expiry_order",
+          "sqltext": "expires_at > created_at",
+          "comment": null
+        },
+        {
+          "name": "ck_offer_offer_status",
+          "sqltext": "status::text = ANY (ARRAY['ACTIVE'::character varying, 'ACCEPTED'::character varying, 'DECLINED'::character varying, 'EXPIRED'::character varying, 'CANCELLED'::character varying]::text[])",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_offer_due",
+          "unique": false,
+          "column_names": [
+            "expires_at",
+            "session_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = 'ACTIVE'::text)",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "ix_offer_session_active",
+          "unique": false,
+          "column_names": [
+            "session_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = 'ACTIVE'::text)",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_offer_entry",
+          "unique": true,
+          "column_names": [
+            "waitlist_entry_id"
+          ],
+          "duplicates_constraint": "uq_offer_entry",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_offer_owner",
+          "unique": true,
+          "column_names": [
+            "id",
+            "session_id",
+            "user_id"
+          ],
+          "duplicates_constraint": "uq_offer_owner",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "booking": {
+      "columns": [
+        {
+          "name": "session_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "user_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(9)",
+          "nullable": false,
+          "default": "'CONFIRMED'::character varying",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "source_offer_id",
+          "type": "UUID",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "cancelled_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "cancellation_reason",
+          "type": "VARCHAR(64)",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_booking",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_booking_offer_owner",
+          "constrained_columns": [
+            "source_offer_id",
+            "session_id",
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "offer",
+          "referred_columns": [
+            "id",
+            "session_id",
+            "user_id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_booking_session_id_event_session",
+          "constrained_columns": [
+            "session_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "event_session",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_booking_user_id_max_user",
+          "constrained_columns": [
+            "user_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "max_user",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [],
+      "checks": [
+        {
+          "name": "ck_booking_booking_status",
+          "sqltext": "status::text = ANY (ARRAY['CONFIRMED'::character varying, 'CANCELLED'::character varying]::text[])",
+          "comment": null
+        },
+        {
+          "name": "ck_booking_cancelled_timestamp",
+          "sqltext": "(status::text = 'CANCELLED'::text) = (cancelled_at IS NOT NULL)",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "ix_booking_user_created",
+          "unique": false,
+          "column_names": [
+            "user_id",
+            "created_at",
+            "id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_booking_confirmed",
+          "unique": true,
+          "column_names": [
+            "session_id",
+            "user_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "((status)::text = 'CONFIRMED'::text)",
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_booking_source_offer",
+          "unique": true,
+          "column_names": [
+            "source_offer_id"
+          ],
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_where": "(source_offer_id IS NOT NULL)",
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "pass": {
+      "columns": [
+        {
+          "name": "booking_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "token",
+          "type": "VARCHAR(32)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "short_code",
+          "type": "VARCHAR(10)",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "revoked_at",
+          "type": "TIMESTAMP",
+          "nullable": true,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_pass",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_pass_booking_id_booking",
+          "constrained_columns": [
+            "booking_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "booking",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "booking_id"
+          ],
+          "name": "uq_pass_booking",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "short_code"
+          ],
+          "name": "uq_pass_short_code",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        },
+        {
+          "column_names": [
+            "token"
+          ],
+          "name": "uq_pass_token",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "ck_pass_code_format",
+          "sqltext": "short_code::text ~ '^[0-9A-HJKMNP-TV-Z]{10}$'::text",
+          "comment": null
+        },
+        {
+          "name": "ck_pass_token_format",
+          "sqltext": "token::text ~ '^[0-9a-f]{32}$'::text",
+          "comment": null
+        }
+      ],
+      "indexes": [
+        {
+          "name": "uq_pass_booking",
+          "unique": true,
+          "column_names": [
+            "booking_id"
+          ],
+          "duplicates_constraint": "uq_pass_booking",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_pass_short_code",
+          "unique": true,
+          "column_names": [
+            "short_code"
+          ],
+          "duplicates_constraint": "uq_pass_short_code",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        },
+        {
+          "name": "uq_pass_token",
+          "unique": true,
+          "column_names": [
+            "token"
+          ],
+          "duplicates_constraint": "uq_pass_token",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    },
+    "check_in": {
+      "columns": [
+        {
+          "name": "pass_id",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "checked_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "checked_by",
+          "type": "UUID",
+          "nullable": false,
+          "default": null,
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "nullable": false,
+          "default": "gen_random_uuid()",
+          "autoincrement": false,
+          "comment": null
+        },
+        {
+          "name": "created_at",
+          "type": "TIMESTAMP",
+          "nullable": false,
+          "default": "now()",
+          "autoincrement": false,
+          "comment": null
+        }
+      ],
+      "pk": {
+        "constrained_columns": [
+          "id"
+        ],
+        "name": "pk_check_in",
+        "comment": null,
+        "dialect_options": {
+          "postgresql_include": []
+        }
+      },
+      "foreign_keys": [
+        {
+          "name": "fk_check_in_checked_by_max_user",
+          "constrained_columns": [
+            "checked_by"
+          ],
+          "referred_schema": null,
+          "referred_table": "max_user",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        },
+        {
+          "name": "fk_check_in_pass_id_pass",
+          "constrained_columns": [
+            "pass_id"
+          ],
+          "referred_schema": null,
+          "referred_table": "pass",
+          "referred_columns": [
+            "id"
+          ],
+          "options": {
+            "ondelete": "RESTRICT"
+          },
+          "comment": null
+        }
+      ],
+      "unique_constraints": [
+        {
+          "column_names": [
+            "pass_id"
+          ],
+          "name": "uq_check_in_pass",
+          "comment": null,
+          "dialect_options": {
+            "postgresql_include": [],
+            "postgresql_nulls_not_distinct": false
+          }
+        }
+      ],
+      "checks": [],
+      "indexes": [
+        {
+          "name": "uq_check_in_pass",
+          "unique": true,
+          "column_names": [
+            "pass_id"
+          ],
+          "duplicates_constraint": "uq_check_in_pass",
+          "include_columns": [],
+          "dialect_options": {
+            "postgresql_include": []
+          }
+        }
+      ]
+    }
+  }
+}

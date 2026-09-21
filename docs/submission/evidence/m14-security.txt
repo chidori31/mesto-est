@@ -1,0 +1,52 @@
+M14 security / tooling evidence — 2026-09-16
+
+Local scope: repository current tree including untracked source; no Git HEAD/history exists.
+No actual .env found in repository, only .env.example files. Secrets were not printed.
+Actual local/demo/test database passwords are deliberately synthetic and not external secrets.
+
+Gitleaks image/version:
+ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+(8.30.1)
+
+Repository-root PowerShell commands, executed:
+$repoPath=(Get-Location).Path
+docker run --rm -v "${repoPath}:/repo:ro" -w /repo ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f dir /repo --config /repo/.gitleaks.toml --redact --no-banner
+Result: PASS, exit0, no leaks found. Repeated after final documentation assembly.
+
+Supplementary scans, outside repository exclusions:
+docker run --rm -v "${auditPath}:/audit:ro" ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f dir /audit --redact --no-banner
+auditPath = taskroot/work/m14. PASS exit0, scanned172624bytes, no leaks.
+docker run --rm -v "${bundlePath}:/bundle:ro" ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f dir /bundle --redact --no-banner
+bundlePath = repository/frontend/dist. PASS exit0, scanned280840bytes, no leaks.
+
+Actionlint1.7.12:
+docker run --rm -v "${repoPath}:/repo:ro" -w /repo rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 .github/workflows/ci.yml
+PASS exit0, no diagnostics.
+
+Fresh complete backend366tests include invalid/tampered/expired auth, cross-owner/organization,
+DEV production guards, pass validity/races, safe errors and logging canaries. The E2E test
+checks actual JSON logs do not contain synthetic MAX token/webhook secret/pass token/code.
+The formatter only permits typed internal UUIDs and controlled status/action/outcome values.
+Unknown library messages and raw exceptions/SQL are discarded. See m14-backend.xml.
+
+Fresh frontend production asset marker check matched zero files for MAX_BOT_TOKEN,
+MAX_WEBHOOK_SECRET,DATABASE_URL,DEV_AUTH_SECRET,initDataUnsafe. See m14-frontend.txt.
+
+Dependency inventory:52Python distributions and248npm lock entries; npm entries all pinned.
+Third-party license metadata present; project package mesto-est has no distribution-license
+selection. Inventories are evidence, not a comprehensive legal/CVE certification. No mass
+dependency upgrades, external secret rotation or live penetration test performed.
+
+Live proxy logs/platform payloads/production credentials/TLS/account-policy behavior:
+NOT VERIFIED — LIVE ENVIRONMENT REQUIRED.
+
+Final archive scan/readback is recorded in FINAL_TECHNICAL_REPORT.md and adjacent archive
+checksum. Archive is built from the scanned source set plus its per-file SHA256 manifest;
+Git-ignored private env/dependencies/build/temp/report dirs are excluded, public evidence is
+intentional. No claim that a heuristic scan proves absence of all possible secrets.
+
+Extracted local M14 archive scan (no repository exclusions): PASS, exit 0, no leaks.
+Independent ZIP CRC/readback, manifest hashes, current-source bytes and sidecar SHA256:
+PASS. Private .env and generated dependency/output directories absent. Exact final command
+and extraction path are recorded in FINAL_TECHNICAL_REPORT.md section 21. The adjacent
+ZIP checksum is authoritative; no self-referential archive hash is embedded in this file.

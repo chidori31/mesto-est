@@ -1,0 +1,162 @@
+Ignoring colorama: markers 'sys_platform == "win32"' don't match your environment
+Ignoring httpx2-jsfetch: markers 'sys_platform == "emscripten"' don't match your environment
+Collecting alembic==1.20.0 (from -r requirements.lock (line 3))
+  Downloading alembic-1.20.0-py3-none-any.whl (268 kB)
+Collecting annotated-doc==0.0.5 (from -r requirements.lock (line 7))
+  Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+Collecting annotated-types==0.8.0 (from -r requirements.lock (line 11))
+  Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Collecting anyio==4.15.1 (from -r requirements.lock (line 15))
+  Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+Collecting asyncpg==0.31.0 (from -r requirements.lock (line 22))
+  Downloading asyncpg-0.31.0-cp312-cp312-manylinux_2_28_x86_64.whl (3.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 5.8 MB/s eta 0:00:00
+Collecting attrs==26.1.0 (from -r requirements.lock (line 81))
+  Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Collecting certifi==2026.7.22 (from -r requirements.lock (line 88))
+  Downloading certifi-2026.7.22-py3-none-any.whl (136 kB)
+Collecting click==8.5.0 (from -r requirements.lock (line 94))
+  Downloading click-8.5.0-py3-none-any.whl (125 kB)
+Collecting fastapi==0.141.1 (from -r requirements.lock (line 102))
+  Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+Collecting greenlet==3.5.6 (from -r requirements.lock (line 106))
+  Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 5.5 MB/s eta 0:00:00
+Collecting h11==0.16.0 (from -r requirements.lock (line 187))
+  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting httpcore==1.0.9 (from -r requirements.lock (line 194))
+  Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Collecting httpcore2==2.13.0 (from -r requirements.lock (line 198))
+  Downloading httpcore2-2.13.0-py3-none-any.whl (83 kB)
+Collecting httpx==0.28.1 (from -r requirements.lock (line 202))
+  Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+Collecting httpx2==2.13.0 (from -r requirements.lock (line 206))
+  Downloading httpx2-2.13.0-py3-none-any.whl (95 kB)
+Collecting idna==3.19 (from -r requirements.lock (line 214))
+  Downloading idna-3.19-py3-none-any.whl (68 kB)
+Collecting iniconfig==2.3.0 (from -r requirements.lock (line 221))
+  Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Collecting jsonschema==4.26.0 (from -r requirements.lock (line 225))
+  Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Collecting jsonschema-path==0.5.0 (from -r requirements.lock (line 232))
+  Downloading jsonschema_path-0.5.0-py3-none-any.whl (24 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r requirements.lock (line 236))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Collecting lazy-object-proxy==1.12.0 (from -r requirements.lock (line 242))
+  Downloading lazy_object_proxy-1.12.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (71 kB)
+Collecting mako==1.4.1 (from -r requirements.lock (line 288))
+  Downloading mako-1.4.1-py3-none-any.whl (80 kB)
+Collecting markupsafe==3.0.3 (from -r requirements.lock (line 292))
+  Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Collecting openapi-schema-validator==0.9.0 (from -r requirements.lock (line 383))
+  Downloading openapi_schema_validator-0.9.0-py3-none-any.whl (19 kB)
+Collecting openapi-spec-validator==0.9.0 (from -r requirements.lock (line 387))
+  Downloading openapi_spec_validator-0.9.0-py3-none-any.whl (50 kB)
+Collecting packaging==26.3 (from -r requirements.lock (line 391))
+  Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Collecting pathable==0.6.0 (from -r requirements.lock (line 395))
+  Downloading pathable-0.6.0-py3-none-any.whl (18 kB)
+Collecting pluggy==1.6.0 (from -r requirements.lock (line 399))
+  Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Collecting pydantic==2.13.5 (from -r requirements.lock (line 403))
+  Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+Collecting pydantic-core==2.46.5 (from -r requirements.lock (line 412))
+  Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 6.2 MB/s eta 0:00:00
+Collecting pydantic-settings==2.15.0 (from -r requirements.lock (line 534))
+  Downloading pydantic_settings-2.15.0-py3-none-any.whl (69 kB)
+Collecting pygments==2.21.0 (from -r requirements.lock (line 541))
+  Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 5.9 MB/s eta 0:00:00
+Collecting pytest==9.1.1 (from -r requirements.lock (line 545))
+  Downloading pytest-9.1.1-py3-none-any.whl (386 kB)
+Collecting pytest-asyncio==1.4.0 (from -r requirements.lock (line 551))
+  Downloading pytest_asyncio-1.4.0-py3-none-any.whl (16 kB)
+Collecting python-dotenv==1.2.3 (from -r requirements.lock (line 555))
+  Downloading python_dotenv-1.2.3-py3-none-any.whl (22 kB)
+Collecting pyyaml==6.0.3 (from -r requirements.lock (line 559))
+  Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 6.4 MB/s eta 0:00:00
+Collecting referencing==0.37.0 (from -r requirements.lock (line 636))
+  Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Collecting rfc3339-validator==0.1.4 (from -r requirements.lock (line 644))
+  Downloading rfc3339_validator-0.1.4-py2.py3-none-any.whl (3.5 kB)
+Collecting rpds-py==2026.6.3 (from -r requirements.lock (line 648))
+  Downloading rpds_py-2026.6.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (366 kB)
+Collecting ruff==0.16.7 (from -r requirements.lock (line 768))
+  Downloading ruff-0.16.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 3.4 MB/s eta 0:00:00
+Collecting setuptools==82.0.1 (from -r requirements.lock (line 788))
+  Downloading setuptools-82.0.1-py3-none-any.whl (1.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 3.1 MB/s eta 0:00:00
+Collecting six==1.17.0 (from -r requirements.lock (line 792))
+  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting sqlalchemy==2.0.54 (from -r requirements.lock (line 796))
+  Downloading sqlalchemy-2.0.54.tar.gz (10.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 3.2 MB/s eta 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting starlette==1.6.0 (from -r requirements.lock (line 805))
+  Downloading starlette-1.6.0-py3-none-any.whl (75 kB)
+Collecting truststore==0.10.4 (from -r requirements.lock (line 809))
+  Downloading truststore-0.10.4-py3-none-any.whl (18 kB)
+Collecting typing-extensions==4.16.0 (from -r requirements.lock (line 815))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting typing-inspection==0.4.4 (from -r requirements.lock (line 830))
+  Downloading typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Collecting tzdata==2026.4 (from -r requirements.lock (line 837))
+  Downloading tzdata-2026.4-py2.py3-none-any.whl (347 kB)
+Collecting uv==0.12.15 (from -r requirements.lock (line 841))
+  Downloading uv-0.12.15-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (20.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.1/20.1 MB 3.8 MB/s eta 0:00:00
+Collecting uvicorn==0.53.0 (from -r requirements.lock (line 862))
+  Downloading uvicorn-0.53.0-py3-none-any.whl (87 kB)
+Building wheels for collected packages: sqlalchemy
+  Building wheel for sqlalchemy (pyproject.toml): started
+  Building wheel for sqlalchemy (pyproject.toml): finished with status 'done'
+  Created wheel for sqlalchemy: filename=sqlalchemy-2.0.54-cp312-cp312-linux_x86_64.whl size=1958025 sha256=4b8846e798d67c8c9dfc5123b02fce467b990e698f38123cdb21d5544fb81e2b
+  Stored in directory: /root/.cache/pip/wheels/dc/f5/a4/a94d9d406272401fba04bda49d93e8cbee9d7e32c50b7beb5d
+Successfully built sqlalchemy
+Installing collected packages: uv, tzdata, typing-extensions, truststore, six, setuptools, ruff, rpds-py, pyyaml, python-dotenv, pygments, pluggy, pathable, packaging, markupsafe, lazy-object-proxy, iniconfig, idna, h11, greenlet, click, certifi, attrs, asyncpg, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, rfc3339-validator, referencing, pytest, pydantic-core, mako, httpcore2, httpcore, anyio, starlette, pytest-asyncio, pydantic, jsonschema-specifications, jsonschema-path, httpx2, httpx, alembic, pydantic-settings, jsonschema, fastapi, openapi-schema-validator, openapi-spec-validator
+Successfully installed alembic-1.20.0 annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.15.1 asyncpg-0.31.0 attrs-26.1.0 certifi-2026.7.22 click-8.5.0 fastapi-0.141.1 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpcore2-2.13.0 httpx-0.28.1 httpx2-2.13.0 idna-3.19 iniconfig-2.3.0 jsonschema-4.26.0 jsonschema-path-0.5.0 jsonschema-specifications-2025.9.1 lazy-object-proxy-1.12.0 mako-1.4.1 markupsafe-3.0.3 openapi-schema-validator-0.9.0 openapi-spec-validator-0.9.0 packaging-26.3 pathable-0.6.0 pluggy-1.6.0 pydantic-2.13.5 pydantic-core-2.46.5 pydantic-settings-2.15.0 pygments-2.21.0 pytest-9.1.1 pytest-asyncio-1.4.0 python-dotenv-1.2.3 pyyaml-6.0.3 referencing-0.37.0 rfc3339-validator-0.1.4 rpds-py-2026.6.3 ruff-0.16.7 setuptools-82.0.1 six-1.17.0 sqlalchemy-2.0.54 starlette-1.6.0 truststore-0.10.4 typing-extensions-4.16.0 typing-inspection-0.4.4 tzdata-2026.4 uv-0.12.15 uvicorn-0.53.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.2.1
+[notice] To update, run: python -m pip install --upgrade pip
+Obtaining file:///repo/backend
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: mesto-est
+  Building editable for mesto-est (pyproject.toml): started
+  Building editable for mesto-est (pyproject.toml): finished with status 'done'
+  Created wheel for mesto-est: filename=mesto_est-0.1.0-0.editable-py3-none-any.whl size=1480 sha256=b8aac832936b86fb1db4a342b6aca35bd6993ed9cbfe9654ce8261e222ea5483
+  Stored in directory: /tmp/pip-ephem-wheel-cache-65lfeyqg/wheels/e2/59/ea/6997ff41ab0743d79800a8f48f5d7c3b864a2e5d3fe4710f70
+Successfully built mesto-est
+Installing collected packages: mesto-est
+Successfully installed mesto-est-0.1.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.2.1
+[notice] To update, run: python -m pip install --upgrade pip
+No broken requirements found.
+All checks passed!
+111 files already formatted
+................................................No new upgrade operations detected.
+........................ [ 19%]
+........................................................................ [ 39%]
+............................No new upgrade operations detected.
+No new upgrade operations detected.
+............................................ [ 59%]
+........................................................................ [ 78%]
+........................................................................ [ 98%]
+......                                                                   [100%]
+366 passed in 136.75s (0:02:16)
+PASS: OpenAPI standard/parity; 23 operations; 14 DATA-API checks
+PASS: required files and 11-slide source; DATA-API YAML parsed
+Official evaluator validation: NOT RUN (schema unavailable)
+ORGANIZER INPUT REQUIRED: official DATA-API schema/version/validator
+LIVE HTTPS API URL NOT PROVIDED (M14)

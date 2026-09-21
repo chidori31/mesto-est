@@ -1,0 +1,50 @@
+M14 fresh Linux frontend CI-equivalent evidence
+Started UTC: 2026-09-16T15:09:37.2435771Z
+Docker Engine: 29.2.1
+Image: node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d
+Runner: docs/submission/evidence/frontend-check.sh
+Runner SHA256: 7c4738a00855de5d0ba943b542a92ab901c2f52b831fea5dc006782395a478f6
+
+Command (repository root substituted for REPO_ABSOLUTE_PATH):
+docker run --rm --env CI=true --mount "type=bind,source=REPO_ABSOLUTE_PATH,target=/repo,readonly" node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d sh /repo/docs/submission/evidence/frontend-check.sh
+
+Exact expanded command and complete stdout/stderr: work/m14/frontend-final.log (local work log).
+Repository mount was read-only. Existing runner copies frontend sources to
+/tmp/m13-frontend inside the disposable container; the historical temporary
+directory name does not mean old sources were reused. No host node_modules,
+frontend/dist, screenshots or production source was changed by this run.
+
+Stages, in order (set -eu; later stages run only after preceding success):
+1. npm ci --no-audit --no-fund: PASS, added 222 packages in 12s
+2. npm run lint: PASS
+3. npm run typecheck: PASS
+4. npm test: PASS, 4 files / 23 tests, 1.65s
+   Pass.test.tsx: 4; CheckIn.test.tsx: 5; Coordinator.test.tsx: 4; App.test.tsx: 10
+5. npm run build: PASS, TypeScript + Vite; 49 modules, Vite build 217ms
+   index.html 0.64 kB; CSS 6.90 kB; JS 273.29 kB (gzip 86.23 kB)
+6. npx playwright install --with-deps chromium: PASS
+   Chrome for Testing / Headless Shell 145.0.7632.6, Playwright chromium v1208
+7. npx playwright test: PASS, 7 tests / 3 workers, 8.5s
+   Owner list/detail/pass at 360/1280px; outside-MAX launch shell;
+   check-in manual fallback with missing/denied scanner;
+   coordinator create/publish/check-in-entry/cancel at 360/1280px.
+
+Final Docker exit code: 0
+Total wall time: 136.02s, INCLUDING clean npm installation, apt system dependencies
+and Chromium downloads. This is a frontend check duration, not a measured full
+application Docker build or live demo duration.
+
+Scope: browser tests replace MAX Bridge and API responses with fixtures, and
+serve the UI through Vite. Production bundle was built separately in the same
+run; these browser tests do not constitute a production-bundle end-to-end test.
+Real MAX mobile/web/native camera/webhook/delivery validation: NOT RUN here.
+No shared PostgreSQL tests, deployment, commit or push performed.
+
+Supplementary narrow static check of the separately fresh host production bundle:
+0 matching files for MAX_BOT_TOKEN, MAX_WEBHOOK_SECRET, DATABASE_URL,
+DEV_AUTH_SECRET and initDataUnsafe in frontend/dist JS/CSS/HTML.
+JS asset: index-BwSgp7gq.js
+SHA256: 63b2f5d76900399d8d50170f99a3a969e3e920b32283e492553d26bdee7e0a6a
+Only marker names/counts were printed; no match text or candidate credential values were exposed.
+This is NOT a general secret-value audit; the separate Gitleaks scan is owned by
+the coordinating review. Public header names/token fields in code are not secrets.

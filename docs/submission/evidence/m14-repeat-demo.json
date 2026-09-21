@@ -1,0 +1,113 @@
+[
+  {
+    "run": 1,
+    "reset_seconds": 2.0952269,
+    "scenario_seconds": 2.1269717,
+    "initial": {
+      "organization_id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b",
+      "run_id": "03cda81d-a68b-45a0-8609-e575bda83b8a",
+      "session_id": "d46118e3-c147-54ec-a641-1db80db7ee73",
+      "confirmed": 1,
+      "waiting": 1,
+      "active_offers": 0,
+      "checked_in": 0
+    },
+    "completed": {
+      "organization_id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b",
+      "run_id": "03cda81d-a68b-45a0-8609-e575bda83b8a",
+      "session_id": "d46118e3-c147-54ec-a641-1db80db7ee73",
+      "confirmed": 1,
+      "waiting": 0,
+      "active_offers": 0,
+      "checked_in": 1,
+      "duplicate_checkin_reused": true
+    },
+    "database": {
+      "organization": "Парки Казани — DEMO",
+      "venue": "Творческий павильон — DEMO",
+      "title": "Гончарный мастер-класс",
+      "capacity": 1,
+      "confirmed": 1,
+      "cancelled": 1,
+      "accepted": 1,
+      "fulfilled": 1,
+      "checkins": 1,
+      "outbox_offer_created": 1,
+      "outbox_sent": 0
+    }
+  },
+  {
+    "run": 2,
+    "reset_seconds": 2.3220169,
+    "scenario_seconds": 2.1835219,
+    "initial": {
+      "organization_id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b",
+      "run_id": "cd63124b-0137-449b-9272-e5b6790ae2fc",
+      "session_id": "3137b529-816c-5824-975a-7062222ef34a",
+      "confirmed": 1,
+      "waiting": 1,
+      "active_offers": 0,
+      "checked_in": 0
+    },
+    "completed": {
+      "organization_id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b",
+      "run_id": "cd63124b-0137-449b-9272-e5b6790ae2fc",
+      "session_id": "3137b529-816c-5824-975a-7062222ef34a",
+      "confirmed": 1,
+      "waiting": 0,
+      "active_offers": 0,
+      "checked_in": 1,
+      "duplicate_checkin_reused": true
+    },
+    "database": {
+      "organization": "Парки Казани — DEMO",
+      "venue": "Творческий павильон — DEMO",
+      "title": "Гончарный мастер-класс",
+      "capacity": 1,
+      "confirmed": 1,
+      "cancelled": 1,
+      "accepted": 1,
+      "fulfilled": 1,
+      "checkins": 1,
+      "outbox_offer_created": 1,
+      "outbox_sent": 0
+    }
+  },
+  {
+    "run": 3,
+    "reset_seconds": 2.0778534,
+    "scenario_seconds": 1.9911593,
+    "initial": {
+      "organization_id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b",
+      "run_id": "f49ecdf0-0d25-417b-b244-953e5aa170b4",
+      "session_id": "e675774d-f171-580e-9933-9b3be6d66de1",
+      "confirmed": 1,
+      "waiting": 1,
+      "active_offers": 0,
+      "checked_in": 0
+    },
+    "completed": {
+      "organization_id": "3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b",
+      "run_id": "f49ecdf0-0d25-417b-b244-953e5aa170b4",
+      "session_id": "e675774d-f171-580e-9933-9b3be6d66de1",
+      "confirmed": 1,
+      "waiting": 0,
+      "active_offers": 0,
+      "checked_in": 1,
+      "duplicate_checkin_reused": true
+    },
+    "database": {
+      "organization": "Парки Казани — DEMO",
+      "venue": "Творческий павильон — DEMO",
+      "title": "Гончарный мастер-класс",
+      "capacity": 1,
+      "confirmed": 1,
+      "cancelled": 1,
+      "accepted": 1,
+      "fulfilled": 1,
+      "checkins": 1,
+      "outbox_offer_created": 1,
+      "outbox_sent": 0
+    }
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "command": ".venv\\Scripts\\python.exe --version",
+    "exit_code": 0,
+    "status": "PASS",
+    "output": "Python 3.12.0"
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m pip check",
+    "exit_code": 0,
+    "status": "PASS",
+    "output": "No broken requirements found."
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic upgrade head",
+    "exit_code": 0,
+    "status": "PASS",
+    "output": ""
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic current",
+    "exit_code": 0,
+    "status": "PASS",
+    "output": "0001_baseline (head)"
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m alembic check",
+    "exit_code": 0,
+    "status": "PASS",
+    "output": "No new upgrade operations detected."
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q",
+    "exit_code": 0,
+    "status": "PASS",
+    "output": ".................                                                        [100%]\n17 passed in 3.66s"
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m ruff check .",
+    "exit_code": 0,
+    "status": "PASS",
+    "output": "All checks passed!"
+  },
+  {
+    "command": ".venv\\Scripts\\python.exe -m ruff format --check .",
+    "exit_code": 0,
+    "status": "PASS",
+    "output": "15 files already formatted"
+  },
+  {
+    "check": "M0 documents unchanged (byte comparison)",
+    "status": "PASS"
+  },
+  {
+    "check": "Generated credentials absent from all Git-visible files",
+    "status": "PASS"
+  },
+  {
+    "check": "requirements.lock SHA-256",
+    "value": "f0cf71ab0b527716301395678c43f47c445c72682cd5df75a335a58b0a5e441e"
+  },
+  {
+    "check": "healthy process",
+    "status": "PASS",
+    "http_status": 200
+  },
+  {
+    "check": "database and schema ready",
+    "status": "PASS",
+    "http_status": 200
+  },
+  {
+    "check": "health during database outage",
+    "status": "PASS",
+    "http_status": 200
+  },
+  {
+    "check": "readiness during database outage",
+    "status": "PASS",
+    "http_status": 503
+  },
+  {
+    "check": "readiness after database recovery",
+    "status": "PASS",
+    "http_status": 200
+  },
+  {
+    "check": "structured logs without credentials or tracebacks",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,80 @@
+# Local hosting with real MAX credentials; keep env files outside this repository.
+# No synthetic users, seed/reset or DEV authentication are enabled.
+name: mesto-est-local-max
+
+x-app: &app
+  image: mesto-est-local:m16
+  pull_policy: never
+  env_file:
+    - path: ${MESTO_LOCAL_MAX_APP_ENV:?Set external application env file}
+      format: raw
+  environment:
+    APP_ENV: production
+    DEMO_MODE: "false"
+    DEV_AUTH_ENABLED: "false"
+    HOST: 0.0.0.0
+    PORT: "8000"
+    MAX_CA_BUNDLE: /run/certs/max-russian-trusted-ca.pem
+  volumes:
+    - ./deploy/certs/max-russian-trusted-ca.pem:/run/certs/max-russian-trusted-ca.pem:ro
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  postgres:
+    image: postgres:17.9-alpine@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609
+    env_file:
+      - path: ${MESTO_LOCAL_MAX_POSTGRES_ENV:?Set external PostgreSQL env file}
+        format: raw
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mesto -d mesto_local_max"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  backend:
+    <<: *app
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:${MESTO_LOCAL_MAX_PORT:-8088}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=6).close()"]
+      interval: 5s
+      timeout: 7s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: ["sh", "-c", "python -m alembic current --check-heads && exec python -m mesto_est.worker"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

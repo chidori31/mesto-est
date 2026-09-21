@@ -1,0 +1,7 @@
+{
+  "postgres_restart": "PASS",
+  "booking_and_pass_persisted": "PASS",
+  "snapshot_sha256": "0ad83122601d0d6fc8504092338a6efdcc3ae30922169f077195269ec480e6c2",
+  "readiness_after_restart": "PASS",
+  "backend_worker_restarted": true
+}

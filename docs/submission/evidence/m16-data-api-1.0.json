@@ -1,0 +1,85 @@
+{
+  "checked_at_utc": "2026-09-19T15:35:40.493856+00:00",
+  "status": "PASS_LOCAL_CONTRACT_ONLY",
+  "source": {
+    "source": "https://gitverse.ru/stasnorman/example-data-api",
+    "commit": "8504a6d9b39e6f652bce689d96e88538d7541c6b",
+    "schema_version": "1.0",
+    "retrieved_on": "2026-09-19",
+    "files": {
+      "DATA-API.schema.json": "8db9f30a469ab2117b68a248d44a39558249184c242c92353cce8d33e9164cc2",
+      "validate_data_api.py": "7f7eb394e3ed300ac23ac8390bc5da8eebc4e09c6b43cf6861f8025e013e6379",
+      "licence.md": "6fabac47fa2777e97d86e683b346efd6a283ace3ee035305dd8d48b7d243b577"
+    },
+    "modifications": "None; exact upstream bytes.",
+    "attribution": "Copyright © 2026 Stanislav Makievskiy; supplied licence.md retained."
+  },
+  "data_api_sha256": "a44f3cadc83931597afef9cd2404de354720e237064c4b3d14ef9dcd852878a8",
+  "openapi_sha256": "428635150eb656aadf852aba573038bb99c71dc622283be7cee231f2313073a1",
+  "reference_runs": [
+    {
+      "command": "backend/.venv/Scripts/python.exe docs/submission/data-api-reference/validate_data_api.py DATA-API.yaml --schema docs/submission/data-api-reference/DATA-API.schema.json --openapi openapi.json",
+      "cwd": "repository root",
+      "exit_code": 0,
+      "stdout": "ВНИМАНИЕ\n  - Проверка session_initial использует переменные, не извлечённые предыдущими проверками: auth_coordinator, session_id. Требуется дополнительная проверка экспертом.\n  - Проверка capture_initial_a использует переменные, не извлечённые предыдущими проверками: auth_a. Требуется дополнительная проверка экспертом.\n  - Проверка join_b использует переменные, не извлечённые предыдущими проверками: auth_b, join_key, session_id. Требуется дополнительная проверка экспертом.\n  - Проверка cancel_a использует переменные, не извлечённые предыдущими проверками: auth_a, cancel_key. Требуется дополнительная проверка экспертом.\n  - Проверка reservation использует переменные, не извлечённые предыдущими проверками: auth_coordinator, session_id. Требуется дополнительная проверка экспертом.\n  - Проверка accept_b использует переменные, не извлечённые предыдущими проверками: accept_key, auth_b, offer_b_id. Требуется дополнительная проверка экспертом.\n  - Проверка repeat_accept использует переменные, не извлечённые предыдущими проверками: accept_key, auth_b, offer_b_id. Требуется дополнительная проверка экспертом.\n  - Проверка booking_b использует переменные, не извлечённые предыдущими проверками: auth_b. Требуется дополнительная проверка экспертом.\n  - Проверка pass_b использует переменные, не извлечённые предыдущими проверками: auth_b. Требуется дополнительная проверка экспертом.\n  - Проверка checkin_b использует переменные, не извлечённые предыдущими проверками: auth_coordinator, session_id. Требуется дополнительная проверка экспертом.\n  - Проверка repeat_checkin использует переменные, не извлечённые предыдущими проверками: auth_coordinator, session_id. Требуется дополнительная проверка экспертом.\n  - Проверка final_session использует переменные, не извлечённые предыдущими проверками: auth_coordinator, session_id. Требуется дополнительная проверка экспертом.\nПОДТВЕРЖДЕНИЕ файл DATA-API.yaml соответствует версии схемы 1.0"
+    },
+    {
+      "command": "backend/.venv/Scripts/python.exe scripts/verify_submission.py --strict",
+      "cwd": "repository root",
+      "exit_code": 0,
+      "stdout": "PASS: organizer DATA-API 1.0 schema, semantics and OpenAPI references (offline)\nReference validator warnings: 12 (see standalone run)\nPASS: OpenAPI parity; 23 operations; 14 checks + 1 cleanup\nPASS: required files and 11-slide source; DATA-API YAML parsed\nLive authenticated DATA-API execution: NOT VERIFIED by this offline command"
+    }
+  ],
+  "expected_reference_warnings": 12,
+  "warning_reason": "Externally provisioned auth, session and command keys; offer ID requires private read-only button-payload inspection without clicking.",
+  "pytest": {
+    "command": "python -m pytest -q tests/test_openapi.py tests/integration/test_openapi_contract.py --junitxml=../../../work/m16-data-api/contract-tests.xml",
+    "cwd": "backend",
+    "passed": 7,
+    "failed": 0,
+    "postgresql": "17.11",
+    "target": "127.0.0.1:55419/m16_data_api_test",
+    "test_cases": [
+      "test_openapi_describes_real_auth_and_safe_errors",
+      "test_openapi_documents_success_payloads_and_creation_codes",
+      "test_runtime_contract_matches_export_and_actual_error_shape",
+      "test_submission_accepts_solution_name_without_team_identifier",
+      "test_submission_uses_confirmed_organizer_schema",
+      "test_published_contract_matches_booking_waitlist_pass_checkin",
+      "test_every_data_api_check_runs_in_order_on_real_postgresql"
+    ],
+    "checks_executed": 14,
+    "cleanup_steps_executed": 1,
+    "transport": "HTTPX ASGI in-process with real dedicated PostgreSQL; synthetic auth, no live MAX"
+  },
+  "ruff": {
+    "check": "PASS",
+    "format": "PASS",
+    "files": 112,
+    "commands": [
+      "python -m ruff check . ../scripts --config pyproject.toml",
+      "python -m ruff format --check . ../scripts --config pyproject.toml"
+    ],
+    "cwd": "backend"
+  },
+  "pre_fix_results": [
+    "Original DATA-API rejected by reference schema (exit 1).",
+    "test_submission_uses_confirmed_organizer_schema failed on obsolete missing-schema blocker.",
+    "Initial local PG connection on 55418 refused; new isolated cluster on 55419 used.",
+    "Full lint exposed pre-existing unused loop variable/format in M16 start_local_max.py; corrected without behavior change."
+  ],
+  "runtime_and_product_baseline": {
+    "unchanged_files": 96,
+    "status": "PASS",
+    "scope": "backend src/migrations/locks, frontend, OpenAPI, PRODUCT"
+  },
+  "configured_secret_scan": {
+    "status": "PASS",
+    "public_files": 303,
+    "scope": "Exact configured token/secret/password values from private env files; no universal secret-detection claim"
+  },
+  "live_data_api_execution": "NOT VERIFIED — REAL INITDATA AND ISOLATED LIVE FIXTURE REQUIRED",
+  "live_business_mutations_during_this_update": 0,
+  "remote_ci": "NOT RUN",
+  "final_submission_freeze": "PENDING"
+}

@@ -1,0 +1,333 @@
+{
+  "milestone": "M4",
+  "database": "PostgreSQL 17.11 / mesto_m4_test",
+  "scope": "Existing domain writers, controlled independent PostgreSQL transactions; no M5",
+  "final_suite": {
+    "command": ".venv\\Scripts\\python.exe -m pytest -q --tb=short --junitxml=../../../work/m4/full-suite.xml",
+    "status": "PASS",
+    "exit_code": 0,
+    "passed": 144,
+    "seconds": 48.58
+  },
+  "checks": [
+    {
+      "command": ".venv\\Scripts\\python.exe -m ruff check .",
+      "status": "PASS",
+      "output": "All checks passed!"
+    },
+    {
+      "command": ".venv\\Scripts\\python.exe -m ruff format --check .",
+      "status": "PASS",
+      "output": "51 files already formatted"
+    },
+    {
+      "command": ".venv\\Scripts\\python.exe -m alembic check",
+      "status": "PASS",
+      "output": "No new upgrade operations detected."
+    },
+    {
+      "command": ".venv\\Scripts\\python.exe -m alembic current",
+      "status": "PASS",
+      "output": "0002_domain (head)"
+    },
+    {
+      "check": "Schema/dependency/history hashes unchanged",
+      "status": "PASS",
+      "files": [
+        "M0_REPORT.md",
+        "M1_REPORT.md",
+        "M2_REPORT.md",
+        "M3_REPORT.md",
+        "backend/migrations/env.py",
+        "backend/migrations/script.py.mako",
+        "backend/migrations/versions/0001_baseline.py",
+        "backend/migrations/versions/0002_domain_domain_model_and_postgresql_invariants.py",
+        "backend/pyproject.toml",
+        "backend/requirements.lock"
+      ]
+    },
+    {
+      "check": "No generated local PostgreSQL credentials in Git-visible files",
+      "status": "PASS"
+    }
+  ],
+  "tdd": {
+    "before_fix": "6 failed, 5 passed",
+    "after_fix": "11 passed in 4.22s",
+    "defects": [
+      "Cross-session receipt collision leaked IntegrityError instead of semantic conflict",
+      "Missing whole-transaction retry after real deadlock and known aborts"
+    ]
+  },
+  "m4_cases": [
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_simultaneous_same_offer_accept_creates_one_booking[same-key]",
+      "status": "PASS",
+      "seconds": 0.627
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_simultaneous_same_offer_accept_creates_one_booking[different-keys]",
+      "status": "PASS",
+      "seconds": 0.591
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_simultaneous_distinct_offers_accept_capacity_two",
+      "status": "PASS",
+      "seconds": 0.452
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_two_users_compete_for_one_unreserved_place",
+      "status": "PASS",
+      "seconds": 0.384
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_cancel_booking_vs_accept_offer[cancel-first]",
+      "status": "PASS",
+      "seconds": 0.454
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_cancel_booking_vs_accept_offer[accept-first]",
+      "status": "PASS",
+      "seconds": 0.493
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_expiration_vs_accept[already-due-accept-first]",
+      "status": "PASS",
+      "seconds": 0.448
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_expiration_vs_accept[already-due-expire-first]",
+      "status": "PASS",
+      "seconds": 0.435
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_expiration_vs_accept[not-due-accept-first]",
+      "status": "PASS",
+      "seconds": 0.455
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_expiration_vs_accept[not-due-expire-first]",
+      "status": "PASS",
+      "seconds": 0.565
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_accept_uses_database_clock_after_waiting_for_session_lock",
+      "status": "PASS",
+      "seconds": 1.04
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_two_cancellations_of_same_booking_allocate_once[same-key]",
+      "status": "PASS",
+      "seconds": 0.43
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_two_cancellations_of_same_booking_allocate_once[different-keys]",
+      "status": "PASS",
+      "seconds": 0.551
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_two_distinct_booking_cancellations_fill_two_places",
+      "status": "PASS",
+      "seconds": 0.472
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_concurrent_offer_creation_allocates_single_reservation",
+      "status": "PASS",
+      "seconds": 0.419
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_concurrent_duplicate_join_has_one_active_entry[same-key]",
+      "status": "PASS",
+      "seconds": 0.397
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_concurrent_duplicate_join_has_one_active_entry[different-keys]",
+      "status": "PASS",
+      "seconds": 0.516
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_concurrent_join_preserves_commit_lock_order_fifo",
+      "status": "PASS",
+      "seconds": 0.44
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_concurrent_joins_to_free_place_create_one_offer",
+      "status": "PASS",
+      "seconds": 0.441
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_waiting_entry_leave_vs_booking_cancellation[leave-first]",
+      "status": "PASS",
+      "seconds": 0.435
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_waiting_entry_leave_vs_booking_cancellation[cancel-first]",
+      "status": "PASS",
+      "seconds": 0.439
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_fifo_tie_breaker_survives_concurrent_allocators",
+      "status": "PASS",
+      "seconds": 0.413
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_leave_offered_entry_vs_accept[leave-first]",
+      "status": "PASS",
+      "seconds": 0.442
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_leave_offered_entry_vs_accept[accept-first]",
+      "status": "PASS",
+      "seconds": 0.566
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_cancel_session_vs_accept[cancel-first]",
+      "status": "PASS",
+      "seconds": 0.433
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_cancel_session_vs_accept[accept-first]",
+      "status": "PASS",
+      "seconds": 0.468
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_direct_booking_vs_allocator_preserves_waitlist_priority[book-first]",
+      "status": "PASS",
+      "seconds": 0.406
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_direct_booking_vs_allocator_preserves_waitlist_priority[allocator-first]",
+      "status": "PASS",
+      "seconds": 0.436
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_wrong_user_cannot_accept_racing_with_owner[wrong-first]",
+      "status": "PASS",
+      "seconds": 0.559
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_wrong_user_cannot_accept_racing_with_owner[owner-first]",
+      "status": "PASS",
+      "seconds": 0.429
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_decline_vs_accept_has_one_terminal_outcome[decline-first]",
+      "status": "PASS",
+      "seconds": 0.48
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_decline_vs_accept_has_one_terminal_outcome[accept-first]",
+      "status": "PASS",
+      "seconds": 0.433
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_cancel_accepted_booking_vs_accept_replay_never_resurrects[receipt-replay-cancel-first]",
+      "status": "PASS",
+      "seconds": 0.592
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_cancel_accepted_booking_vs_accept_replay_never_resurrects[receipt-replay-replay-first]",
+      "status": "PASS",
+      "seconds": 0.481
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_cancel_accepted_booking_vs_accept_replay_never_resurrects[semantic-replay-cancel-first]",
+      "status": "PASS",
+      "seconds": 0.489
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_cancel_accepted_booking_vs_accept_replay_never_resurrects[semantic-replay-replay-first]",
+      "status": "PASS",
+      "seconds": 0.472
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_same_user_book_vs_join_keeps_participation_compatible[book-first]",
+      "status": "PASS",
+      "seconds": 0.501
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_same_user_book_vs_join_keeps_participation_compatible[join-first]",
+      "status": "PASS",
+      "seconds": 0.388
+    },
+    {
+      "name": "tests.integration.concurrency.test_serialized_races::test_corrupt_overreserved_fixture_fails_closed_for_two_accepts",
+      "status": "PASS",
+      "seconds": 0.524
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_cross_session_receipt_collision_returns_conflict_and_rolls_back_loser",
+      "status": "PASS",
+      "seconds": 0.408
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_real_postgres_deadlock_retries_whole_transaction",
+      "status": "PASS",
+      "seconds": 0.573
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_retry_is_bounded_and_does_not_retry_unrelated_database_errors[40001-3]",
+      "status": "PASS",
+      "seconds": 0.385
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_retry_is_bounded_and_does_not_retry_unrelated_database_errors[40P01-3]",
+      "status": "PASS",
+      "seconds": 0.432
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_retry_is_bounded_and_does_not_retry_unrelated_database_errors[55P03-1]",
+      "status": "PASS",
+      "seconds": 0.401
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_retry_is_bounded_and_does_not_retry_unrelated_database_errors[23514-1]",
+      "status": "PASS",
+      "seconds": 0.287
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_retry_is_bounded_and_does_not_retry_unrelated_database_errors[23505-1]",
+      "status": "PASS",
+      "seconds": 0.281
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_retry_is_bounded_and_does_not_retry_unrelated_database_errors[08006-1]",
+      "status": "PASS",
+      "seconds": 0.297
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_maintenance_retries_aborted_transaction[expire_offers]",
+      "status": "PASS",
+      "seconds": 0.322
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_maintenance_retries_aborted_transaction[complete_session]",
+      "status": "PASS",
+      "seconds": 0.316
+    },
+    {
+      "name": "tests.integration.test_transaction_retry::test_network_loss_after_accept_commit_replays_current_booking",
+      "status": "PASS",
+      "seconds": 0.483
+    }
+  ],
+  "changed_files": [
+    "ARCHITECTURE.md",
+    "DOMAIN_API.md",
+    "IMPLEMENTATION_PLAN.md",
+    "M4_REPORT.md",
+    "README.md",
+    "backend/src/mesto_est/participation/service.py",
+    "backend/src/mesto_est/participation/transactions.py",
+    "backend/tests/integration/concurrency/race_helpers.py",
+    "backend/tests/integration/concurrency/test_serialized_races.py",
+    "backend/tests/integration/test_transaction_retry.py",
+    "docs/verification/m4-results.json"
+  ],
+  "limits": [
+    "Lost response is injected after a real commit, not a broken TCP connection",
+    "40001/08006 classification uses PostgreSQL RAISE injection; 40P01 also exercised through real deadlock",
+    "Invalid K1/two-ACTIVE fixture verifies fail-closed acceptance, not automatic corruption repair",
+    "No claims about arbitrary external SQL or future writers"
+  ]
+}

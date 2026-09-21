@@ -1,0 +1,38 @@
+{
+  "milestone": "M6",
+  "tests": 236,
+  "new_m6_cases": 38,
+  "failures": 0,
+  "changed_existing_files": [
+    "ARCHITECTURE.md",
+    "IMPLEMENTATION_PLAN.md",
+    "MAX_INTEGRATION_MATRIX.md",
+    "README.md",
+    "SCHEMA.md",
+    "backend/src/mesto_est/logging.py",
+    "backend/src/mesto_est/settings.py",
+    "backend/src/mesto_est/messaging/models.py",
+    "backend/src/mesto_est/participation/service.py",
+    "backend/src/mesto_est/integrations/max/bot.py",
+    "backend/src/mesto_est/integrations/max/cli.py",
+    "backend/src/mesto_est/integrations/max/once.py",
+    "backend/tests/integration/test_bootstrap.py",
+    "backend/tests/integration/test_constraints.py",
+    "backend/tests/integration/test_migrations.py",
+    "backend/tests/max/test_operations.py"
+  ],
+  "missing_files": [],
+  "protected_unchanged": [
+    "backend/src/mesto_est/participation/allocation.py",
+    "backend/src/mesto_est/participation/models.py",
+    "backend/src/mesto_est/participation/queries.py",
+    "backend/src/mesto_est/participation/states.py",
+    "backend/src/mesto_est/participation/transactions.py",
+    "backend/requirements.lock",
+    "backend/pyproject.toml"
+  ],
+  "alembic_head": "0003_worker",
+  "real_max_smoke": "NOT RUN",
+  "postgresql": "17.11",
+  "python": "3.12.0"
+}

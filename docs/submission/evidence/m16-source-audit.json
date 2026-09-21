@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "baseline_files": 253,
+  "baseline_files_unchanged": 252,
+  "changed_existing": [
+    "docs/LIVE_MAX_VERIFICATION.md"
+  ],
+  "new_files": [
+    ".railway/README.md",
+    ".railway/package-lock.json",
+    ".railway/package.json",
+    ".railway/railway.ts",
+    ".railway/tsconfig.json",
+    "LIVE_DEPLOYMENT_PLAN.md",
+    "LIVE_DEPLOYMENT_REPORT.md",
+    "docs/MAX_LIVE_SETUP.md",
+    "docs/submission/evidence/m16-railway-intent.json",
+    "docs/submission/evidence/m16-runtime-verification.json",
+    "docs/submission/evidence/m16-source-audit.json"
+  ],
+  "protected_technical_files_unchanged": 150,
+  "runtime_image_files_identical": 67,
+  "product_positioning_files_unchanged": [
+    "PRODUCT.md",
+    "PITCH.md",
+    "README.md",
+    "DEMO.md",
+    "docs/submission/PITCH.pdf"
+  ],
+  "m14_archive_and_manifest_unchanged": true,
+  "local_markdown_links_checked": 20,
+  "application_changes": "NONE",
+  "provider_plan": "NOT RUN",
+  "note": "Scoped M16 readiness evidence; not a final submission manifest or live verification."
+}

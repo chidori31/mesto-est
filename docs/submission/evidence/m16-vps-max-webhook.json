@@ -1,0 +1,37 @@
+{
+  "timestamp_utc": "2026-09-18T20:56:44.050386+00:00",
+  "api_host": "https://platform-api2.max.ru",
+  "request": {
+    "method": "POST",
+    "path": "/subscriptions",
+    "json": {
+      "url": "https://147.45.216.95/integrations/max/webhook",
+      "update_types": [
+        "bot_started",
+        "bot_stopped",
+        "message_created",
+        "message_callback"
+      ],
+      "secret": "[REDACTED]"
+    }
+  },
+  "get_me_status": 200,
+  "token": "VALID",
+  "subscriptions_before": [],
+  "post_status": 200,
+  "post_response": "{\"success\":true}",
+  "get_after_status": 200,
+  "subscriptions_after": [
+    {
+      "url": "https://147.45.216.95/integrations/max/webhook",
+      "update_types": [
+        "bot_stopped",
+        "message_callback",
+        "bot_started",
+        "message_created"
+      ]
+    }
+  ],
+  "ip_url_registration": "PASS",
+  "real_incoming_webhook": "NOT VERIFIED — waiting for user interaction"
+}

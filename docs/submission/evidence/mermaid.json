@@ -1,0 +1,38 @@
+[
+  {
+    "file": "README.md",
+    "index": 1,
+    "type": "flowchart-v2",
+    "status": "PASS"
+  },
+  {
+    "file": "ARCHITECTURE.md",
+    "index": 1,
+    "type": "flowchart-v2",
+    "status": "PASS"
+  },
+  {
+    "file": "ARCHITECTURE.md",
+    "index": 2,
+    "type": "er",
+    "status": "PASS"
+  },
+  {
+    "file": "ARCHITECTURE.md",
+    "index": 3,
+    "type": "stateDiagram",
+    "status": "PASS"
+  },
+  {
+    "file": "ARCHITECTURE.md",
+    "index": 4,
+    "type": "stateDiagram",
+    "status": "PASS"
+  },
+  {
+    "file": "ARCHITECTURE.md",
+    "index": 5,
+    "type": "sequence",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "recorded_at_utc": "2026-09-19T12:15:52Z",
+  "source": "User confirmation after instructed MAX Web /status check with real account B",
+  "platform": "MAX Web at https://web.max.ru/",
+  "user_report": "Отображается занятие, всё окей",
+  "requested_check": "B logs into MAX Web, opens the bot and sends /status; expected confirmed session on 22 September at 12:30",
+  "bot_status_result": "PASS — manual user confirmation",
+  "callback_result": "PASS — user clicked session button in MAX Web and confirmed expected detail card",
+  "callback_report_recorded_at_utc": "2026-09-19T12:17:35Z",
+  "callback_user_report": "Открылась всё прям так как ты сказал",
+  "expected_detail": "Confirmed participation with buttons Не смогу прийти and Статус",
+  "miniapp_and_checkin": "NOT VERIFIED; mini-app launch blocked pending bot owner attachment",
+  "browser_and_version": "NOT RECORDED",
+  "scope": "Confirms web /status and read-only detail callback smoke, not full web mini-app/check-in E2E"
+}

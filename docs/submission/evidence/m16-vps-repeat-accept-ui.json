@@ -1,0 +1,11 @@
+{
+  "recorded_on": "2026-09-19",
+  "session_id": "PRIVATE-LIVE-REF-002",
+  "source": "User report after being asked to click the original acceptance button again",
+  "user_report": "Кнопка Подтверждаю, убралась в предыдущем сообщении",
+  "repeat_click_executed": false,
+  "repeat_accept_live_verification": "NOT RUN — original action button no longer available",
+  "ui_observation": "Original acceptance button disappeared after successful accept, according to the user",
+  "scope": "Does not replace PostgreSQL/idempotency tests or prove a second live accept request",
+  "public_edition_note": "M17 redacts machine paths and live object/request IDs. PRIVATE-LIVE-REF labels are not API inputs. Verification outcomes/timestamps are preserved."
+}

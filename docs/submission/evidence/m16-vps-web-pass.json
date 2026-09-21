@@ -1,0 +1,40 @@
+{
+  "date": "2026-09-20",
+  "status": "PASS_USER_REPORTED_MAX_WEB_MINIAPP_AND_USED_PASS",
+  "platform": "MAX Web",
+  "client_version": "NOT RECORDED",
+  "user_statement": "Всё то же, работает на Web",
+  "requested_scenario": "Open mini-app in MAX Web, booking detail and My pass; verify used state without an active QR.",
+  "evidence_source": "Human confirmation in response to that specific Web scenario.",
+  "server_observed_at": "2026-09-20T11:47:33.683044+00:00",
+  "production_guards": {
+    "production": true,
+    "dev_auth": false,
+    "demo_mode": false
+  },
+  "safe_recent_pass_requests": [
+    {
+      "timestamp": "2026-09-20T11:31:50.743724+00:00",
+      "request_id": "PRIVATE-LIVE-REF-007",
+      "event": "request_completed",
+      "status_code": 200,
+      "action": "pass_view"
+    },
+    {
+      "timestamp": "2026-09-20T11:31:55.286023+00:00",
+      "request_id": "PRIVATE-LIVE-REF-001",
+      "event": "request_completed",
+      "status_code": 200,
+      "action": "pass_view"
+    }
+  ],
+  "limitations": [
+    "Safe logs do not record platform or user agent, so recent pass requests are not independently attributed to MAX Web or to this reported scenario.",
+    "Coordinator manual-code path in MAX Web is a separate pending verification.",
+    "Native scanner is not verified by a pass-screen report."
+  ],
+  "raw_credentials_captured": false,
+  "agent_business_mutations": 0,
+  "runtime_changed": false,
+  "public_edition_note": "M17 redacts machine paths and live object/request IDs. PRIVATE-LIVE-REF labels are not API inputs. Verification outcomes/timestamps are preserved."
+}

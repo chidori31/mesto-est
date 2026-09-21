@@ -1,0 +1,24 @@
+{
+  "offers": [],
+  "status": "FULL",
+  "is_demo": true,
+  "bookings": [
+    {
+      "id": "PRIVATE-LIVE-REF-008",
+      "role": "A",
+      "status": "CONFIRMED",
+      "pass_count": 1,
+      "checkin_count": 0
+    }
+  ],
+  "capacity": 1,
+  "waitlist": [],
+  "starts_at": "2026-09-22T09:30:00+00:00",
+  "session_id": "PRIVATE-LIVE-REF-002",
+  "observed_at": "2026-09-19T09:30:20.181924+00:00",
+  "a_identity_unambiguous": true,
+  "participation_time_open": true,
+  "stage": "Real bot: A booked new future session; B join pending",
+  "verification": "PASS for A booking only; not full live E2E",
+  "public_edition_note": "M17 redacts machine paths and live object/request IDs. PRIVATE-LIVE-REF labels are not API inputs. Verification outcomes/timestamps are preserved."
+}

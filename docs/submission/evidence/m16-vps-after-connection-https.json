@@ -1,0 +1,74 @@
+{
+  "checked_at_utc": "2026-09-20T11:18:56.320463+00:00",
+  "probe_location": "User Windows computer, outside VPS; direct public IP requests",
+  "mini_app_submission_url": "https://147.45.216.95/miniapp/",
+  "http": {
+    "/health": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/ready": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/openapi.json": {
+      "status": 200,
+      "content_type": "application/json"
+    },
+    "/miniapp/": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8"
+    },
+    "/miniapp/assets/index-BwSgp7gq.js": {
+      "status": 200,
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    "/miniapp/assets/index-CoU93SSr.css": {
+      "status": 200,
+      "content_type": "text/css; charset=utf-8"
+    },
+    "/api/me/bookings": {
+      "status": 401,
+      "content_type": "application/json"
+    }
+  },
+  "asset_sha256": {
+    "/miniapp/assets/index-BwSgp7gq.js": "63b2f5d76900399d8d50170f99a3a969e3e920b32283e492553d26bdee7e0a6a",
+    "/miniapp/assets/index-CoU93SSr.css": "9b488b73dd6dc78150958cab35e24609e4b69b79ef167fc249d4d2f8da491416"
+  },
+  "trusted_tls": true,
+  "tls_version": "TLSv1.3",
+  "certificate_not_after": "Sep 25 11:56:09 2026 GMT",
+  "certificate_issuer": [
+    [
+      [
+        "countryName",
+        "US"
+      ]
+    ],
+    [
+      [
+        "organizationName",
+        "Let's Encrypt"
+      ]
+    ],
+    [
+      [
+        "commonName",
+        "YE2"
+      ]
+    ]
+  ],
+  "certificate_san": [
+    [
+      "IP Address",
+      "147.45.216.95"
+    ]
+  ],
+  "openapi_parity": true,
+  "html_sha256": "2ffd7f916e46d2de3a913f3cf8868f4cfcc4e5279d86c896b03144e140ac0170",
+  "production_bundle_no_vite_dev_server": true,
+  "webhook_without_secret": 403,
+  "status": "PASS",
+  "real_max_launch": "NOT VERIFIED — AFTER ORGANIZER CONNECTION"
+}

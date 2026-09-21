@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew Mesto est short-lived IP certificate
+Wants=network-online.target
+After=network-online.target nginx.service
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/opt/mesto-est-certbot/bin/certbot renew --cert-name mesto-est-ip --quiet

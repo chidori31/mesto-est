@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-09-18T15:11:08.351761+00:00",
+  "origin": "http://127.0.0.1:8088",
+  "http": {
+    "/health": 200,
+    "/ready": 200,
+    "/openapi.json": 200,
+    "/miniapp/": 200,
+    "/api/me/bookings": 401
+  },
+  "live_max_e2e": "NOT VERIFIED",
+  "static_assets_verified": 2,
+  "database_version": "17.11",
+  "migration_head": "0003_worker",
+  "row_counts": {
+    "max_user": 0,
+    "organization": 0,
+    "event_session": 0,
+    "booking": 0,
+    "notification_outbox": 0,
+    "webhook_inbox": 0
+  },
+  "worker_heartbeat": "PASS",
+  "configured_secret_leak_scan": "PASS",
+  "unchanged_baseline_files_checked": 155,
+  "application_code_changes": "NONE",
+  "status": "PASS"
+}

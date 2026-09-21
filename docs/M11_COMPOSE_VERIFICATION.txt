@@ -1,0 +1,35 @@
+BASE_PULL_SECONDS=16.74
+docker compose -p mesto-m11-verify-20260916142605 build --no-cache backend
+COLD_BUILD_SECONDS=44.73
+PASS: Cold build <= 300 seconds
+docker compose -p mesto-m11-verify-20260916142605 build backend
+WARM_BUILD_SECONDS=6.65
+docker compose -p mesto-m11-verify-20260916142605 up --build -d --wait --wait-timeout 120
+PASS: health
+PASS: ready
+PASS: miniapp/
+docker compose -p mesto-m11-verify-20260916142605 exec -T backend python -m alembic current
+0003_worker (head)
+PASS: Initial seed A confirmed / B waiting
+docker compose -p mesto-m11-verify-20260916142605 exec -T backend python -m mesto_est.demo scenario
+PASS: Main domain scenario
+docker compose -p mesto-m11-verify-20260916142605 restart postgres backend worker
+docker compose -p mesto-m11-verify-20260916142605 up -d --wait --wait-timeout 120
+PASS: Restart persistence
+PASS: Booking/pass/check-in/outbox rows preserved after restart
+docker compose -p mesto-m11-verify-20260916142605 exec -T backend python -m mesto_est.demo reset --organization 3f3f7aea-e160-576a-9a7c-8b2bcd59ba9b --run-id ff0e61c2-071d-4342-826a-2604fafee6de
+PASS: Safe demo reset
+docker compose -p mesto-m11-verify-20260916142605 down
+docker compose -p mesto-m11-verify-20260916142605 up --build -d --wait --wait-timeout 120
+PASS: Second start preserves seed
+PASS: Booking/pass/check-in/outbox rows preserved after down/up
+PASS: Worker running without crash restart
+docker compose -p mesto-m11-verify-20260916142605 ps -a
+NAME                                         IMAGE                                                                                          COMMAND                  SERVICE    CREATED          STATUS                      PORTS
+mesto-m11-verify-20260916142605-backend-1    mesto-est-local:m11                                                                            "python -m mesto_est"    backend    22 seconds ago   Up 13 seconds (healthy)     127.0.0.1:8000->8000/tcp
+mesto-m11-verify-20260916142605-demo-1       mesto-est-local:m11                                                                            "python -m mesto_est…"   demo       23 seconds ago   Exited (0) 14 seconds ago
+mesto-m11-verify-20260916142605-migrate-1    mesto-est-local:m11                                                                            "python -m alembic u…"   migrate    23 seconds ago   Exited (0) 16 seconds ago
+mesto-m11-verify-20260916142605-postgres-1   postgres:17.9-alpine@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609   "docker-entrypoint.s…"   postgres   23 seconds ago   Up 22 seconds (healthy)     5432/tcp
+mesto-m11-verify-20260916142605-worker-1     mesto-est-local:m11                                                                            "python -m mesto_est…"   worker     22 seconds ago   Up 13 seconds               8000/tcp
+docker compose -p mesto-m11-verify-20260916142605 down
+Volume retained for inspection: project mesto-m11-verify-20260916142605 (no down -v used).

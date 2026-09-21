@@ -1,0 +1,100 @@
+# Own VPS runtime. Secrets must be provisioned outside the source checkout.
+name: mesto-est-vps
+
+x-app: &app
+  image: mesto-est-vps:m16
+  pull_policy: never
+  env_file:
+    - path: /etc/mesto-est/application.env
+      format: raw
+  environment:
+    APP_ENV: production
+    DEV_AUTH_ENABLED: "false"
+    DEMO_MODE: "false"
+    HOST: 0.0.0.0
+    PORT: "8000"
+    MAX_CA_BUNDLE: /run/certs/max-russian-trusted-ca.pem
+  volumes:
+    - ./deploy/certs/max-russian-trusted-ca.pem:/run/certs/max-russian-trusted-ca.pem:ro
+  networks: [database, outbound]
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  pids_limit: 128
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  postgres:
+    image: postgres:17.9-alpine@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609
+    env_file:
+      - path: /etc/mesto-est/postgres.env
+        format: raw
+    networks: [database]
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U mesto -d mesto_live"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    mem_limit: 512m
+    cpus: 0.5
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+
+  migrate:
+    <<: *app
+    command: [python, -m, alembic, upgrade, head]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    mem_limit: 256m
+    restart: "no"
+
+  backend:
+    <<: *app
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports: ["127.0.0.1:8088:8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=6).close()"]
+      interval: 5s
+      timeout: 7s
+      retries: 12
+      start_period: 10s
+    mem_limit: 512m
+    cpus: 0.8
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: [sh, -c, "python -m alembic current --check-heads && exec python -m mesto_est.worker"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 384m
+    cpus: 0.5
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+
+networks:
+  database:
+    internal: true
+  outbound:

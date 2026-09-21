@@ -1,0 +1,51 @@
+{
+  "milestone": "M3",
+  "scope": "Sequential correctness only; M4 concurrency verification not performed",
+  "database": "mesto_m3_test / PostgreSQL 17.11",
+  "results": [
+    {
+      "command": ".venv\\Scripts\\python.exe -m pytest -q --tb=short",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "94 passed in 29.24s",
+      "evidence": "Executed by root before writing this artifact; no rerun here"
+    },
+    {
+      "command": ".venv\\Scripts\\python.exe -m alembic check",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "No new upgrade operations detected."
+    },
+    {
+      "command": ".venv\\Scripts\\python.exe -m ruff check .",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "command": ".venv\\Scripts\\python.exe -m ruff format --check .",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "47 files already formatted"
+    },
+    {
+      "command": ".venv\\Scripts\\python.exe -m alembic current",
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "0002_domain (head)"
+    },
+    {
+      "check": "Migration files, lockfile, pyproject and historical reports unchanged",
+      "status": "PASS"
+    },
+    {
+      "check": "No generated PostgreSQL credentials in Git-visible files",
+      "status": "PASS"
+    }
+  ],
+  "red_runs": [
+    "Initial domain tests: 19 failed, service/auth modules absent",
+    "HTTP auth test: expected401, actual404 before routes existed",
+    "Waiting cancellation notification regression: expected1, actual0 before fix"
+  ]
+}

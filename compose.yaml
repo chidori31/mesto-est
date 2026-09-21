@@ -1,0 +1,85 @@
+name: mesto-est-demo
+
+x-app: &app
+  image: mesto-est-local:m11
+  pull_policy: never
+  environment: &environment
+    DATABASE_URL: postgresql+asyncpg://mesto:local-demo-only@postgres:5432/mesto_demo
+    APP_ENV: development
+    DEMO_MODE: "true"
+    HOST: 0.0.0.0
+    PORT: "8000"
+    DEV_AUTH_ENABLED: "false"
+    MAX_BOT_TOKEN: ""
+    MAX_WEBHOOK_SECRET: ""
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  postgres:
+    image: postgres:17.9-alpine@sha256:c7526c0f6c3f30260a563d7bcf8ad778effac59a44f8ffa86678c35418338609
+    environment:
+      POSTGRES_USER: mesto
+      POSTGRES_PASSWORD: local-demo-only
+      POSTGRES_DB: mesto_demo
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mesto -d mesto_demo"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *app
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  demo:
+    <<: *app
+    entrypoint: ["python", "-m", "mesto_est.demo"]
+    command: ["seed"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
+  backend:
+    <<: *app
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8000}:8000"
+    depends_on:
+      demo:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=6).close()"]
+      interval: 5s
+      timeout: 7s
+      retries: 12
+      start_period: 10s
+    restart: unless-stopped
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "mesto_est.worker", "--expiration-only"]
+    depends_on:
+      demo:
+        condition: service_completed_successfully
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

@@ -1,0 +1,62 @@
+{
+  "date": "2026-09-20",
+  "status": "PASS_ANDROID_FIRST_AND_REPEAT_CHECKIN_AND_B_USED_UI",
+  "platform": "Android",
+  "user_statements": [
+    "Посещение отметилось, при повторном использовании ничего не происходит",
+    "На телефоне В видно, что он уже использован",
+    "Да, на A видно это сообщение"
+  ],
+  "booking_id": "PRIVATE-LIVE-REF-013",
+  "safe_requests": [
+    {
+      "timestamp": "2026-09-20T11:26:38.186471+00:00",
+      "request_id": "PRIVATE-LIVE-REF-012",
+      "event": "request_completed",
+      "status_code": 201,
+      "booking_id": "PRIVATE-LIVE-REF-013",
+      "action": "check_in"
+    },
+    {
+      "timestamp": "2026-09-20T11:27:28.447912+00:00",
+      "request_id": "PRIVATE-LIVE-REF-017",
+      "event": "request_completed",
+      "status_code": 200,
+      "booking_id": "PRIVATE-LIVE-REF-013",
+      "action": "check_in"
+    }
+  ],
+  "read_only_state": {
+    "checkins": [
+      {
+        "id": "PRIVATE-LIVE-REF-009",
+        "checked_at": "2026-09-20T11:26:37.982776+00:00"
+      }
+    ],
+    "pass_count": 1,
+    "session_id": "PRIVATE-LIVE-REF-002",
+    "observed_at": "2026-09-20T11:28:42.825113+00:00",
+    "booking_status": "CONFIRMED",
+    "revoked_pass_count": 0,
+    "observed_pass_reader_matches_booking_b": true
+  },
+  "production_guards": {
+    "production": true,
+    "dev_auth": false,
+    "demo_mode": false
+  },
+  "verified": [
+    "Human coordinator check-in returned 201; user confirmed attendance was marked.",
+    "Repeat request returned 200; subsequent read-only DB inspection found exactly one CheckIn.",
+    "User confirmed the pass on B's phone is now shown as used.",
+    "User separately confirmed coordinator A sees 'Пропуск уже использован' after repeat."
+  ],
+  "limitations": [
+    "HTTP response bodies were not captured; safe logs and persisted state are the backend evidence.",
+    "Native camera scanner and MAX Web mini-app are not proven by these observations."
+  ],
+  "raw_credentials_captured": false,
+  "agent_business_mutations": 0,
+  "runtime_changed": false,
+  "public_edition_note": "M17 redacts machine paths and live object/request IDs. PRIVATE-LIVE-REF labels are not API inputs. Verification outcomes/timestamps are preserved."
+}

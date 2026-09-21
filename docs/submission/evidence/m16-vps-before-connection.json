@@ -1,0 +1,138 @@
+{
+  "status": "PASS_BEFORE_ORGANIZER_CONNECTION",
+  "mini_app_submission_url": "https://147.45.216.95/miniapp/",
+  "runtime": {
+    "checked_at_utc": "2026-09-19T18:26:45.847480+00:00",
+    "scope": "before organizer connection",
+    "services": {
+      "postgres": {
+        "status": "running",
+        "exit_code": 0,
+        "restarts": 0,
+        "health": "healthy"
+      },
+      "migrate": {
+        "status": "exited",
+        "exit_code": 0,
+        "restarts": 0,
+        "health": null
+      },
+      "backend": {
+        "status": "running",
+        "exit_code": 0,
+        "restarts": 0,
+        "health": "healthy"
+      },
+      "worker": {
+        "status": "running",
+        "exit_code": 0,
+        "restarts": 0,
+        "health": null
+      }
+    },
+    "recent_worker_tick": true,
+    "recent_worker_failed": false,
+    "nginx_config": "PASS",
+    "certificate_timer": "active",
+    "amnezia": {
+      "running": true,
+      "restarts": 0,
+      "started_at": "2026-09-15T21:21:36.394087247Z"
+    },
+    "amnezia_udp300": "LISTENING",
+    "xui_tcp20530": "LISTENING"
+  },
+  "max_api": {
+    "checked_at_utc": "2026-09-19T18:26:49.401468+00:00",
+    "app_env": "production",
+    "dev_auth": false,
+    "demo_mode": false,
+    "frontend_secret_scan": "PASS",
+    "production_static_sha256": {
+      "/miniapp/index.html": "2ffd7f916e46d2de3a913f3cf8868f4cfcc4e5279d86c896b03144e140ac0170",
+      "/miniapp/assets/index-BwSgp7gq.js": "63b2f5d76900399d8d50170f99a3a969e3e920b32283e492553d26bdee7e0a6a",
+      "/miniapp/assets/index-CoU93SSr.css": "9b488b73dd6dc78150958cab35e24609e4b69b79ef167fc249d4d2f8da491416"
+    },
+    "max_api_host": "https://platform-api2.max.ru",
+    "get_me_status": 200,
+    "bot_username": "t728_hakaton_max_bot",
+    "get_subscriptions_status": 200,
+    "expected_webhook_registered": true,
+    "subscription_count": 1,
+    "subscription_mutated": false
+  },
+  "database_read_only": {
+    "inbox": [
+      {
+        "kind": "message_created",
+        "count": 12,
+        "status": "DONE"
+      },
+      {
+        "kind": "bot_started",
+        "count": 5,
+        "status": "DONE"
+      },
+      {
+        "kind": "message_callback",
+        "count": 18,
+        "status": "DONE"
+      }
+    ],
+    "outbox": [
+      {
+        "count": 40,
+        "status": "SENT"
+      }
+    ],
+    "migration_head": "0003_worker",
+    "b_checkin_count": 0,
+    "b_booking_status": "CONFIRMED",
+    "current_demo_confirmed": 1
+  },
+  "external_assets_match_production_container": true,
+  "reference_status": "DATA-API SCHEMA STATUS: CONFIRMED FROM ORGANIZER REFERENCE",
+  "reference_url": "https://gitverse.ru/stasnorman/example-data-api",
+  "reference_commit": "8504a6d9b39e6f652bce689d96e88538d7541c6b",
+  "data_api_sha256": "dae96cc636878d5e49c2c57744847a986dc28c8872d201698f0625855b99b207",
+  "data_api_fresh_static_validation": {
+    "reference_validator": "PASS exit0;12 external-input warnings",
+    "project_strict_verifier": "PASS exit0;23 operations,14 checks+1cleanup",
+    "live_authenticated_scenario": "NOT VERIFIED"
+  },
+  "runtime_baseline_audit": {
+    "status": "PASS",
+    "unchanged_files": 96,
+    "scope": "backend source/migrations/locks, frontend, OpenAPI, PRODUCT"
+  },
+  "official_fact_source": "User supplied official organizer answer in this task, 2026-09-19",
+  "organizer_provided_hosting": false,
+  "separate_hackathon_api": false,
+  "official_form_submission": "NOT CONFIRMED — USER ACTION REQUIRED",
+  "organizer_bot_attachment": "NOT VERIFIED — ORGANIZER ACTION REQUIRED",
+  "after_connection_e2e": "NOT VERIFIED — REAL MAX MOBILE/WEB REQUIRED",
+  "inbound_outbound_note": "Read-only aggregate confirms earlier real bot interaction; no new messages or fake callbacks sent during this probe.",
+  "production_changes_this_phase": [],
+  "diagnostic_initial_failures": [
+    "One Compose ps timed out at25s; same command later1.087s, daemon ping/load/memory healthy; cause not reproduced, no restart.",
+    "Scratch helper treated SecretStr as plainstr; fixed helper only.",
+    "Scratch SQL used missing CheckIn.booking_id; corrected via CheckIn.pass_id -> Pass.booking_id."
+  ],
+  "commands": [
+    {
+      "cwd": "task workspace",
+      "command": "work/m16-vps/ssh-venv/Scripts/python.exe work/m16-vps/remote.py work/m16-vps/before-connection.sh --timeout 50 --save-private",
+      "result": "PASS exit0 after helper corrections"
+    },
+    {
+      "cwd": "task workspace",
+      "command": "outputs/mesto-est/backend/.venv/Scripts/python.exe work/m16-vps/verify_submission_url.py",
+      "result": "PASS exit0"
+    },
+    {
+      "cwd": "task workspace",
+      "command": "work/m16-vps/ssh-venv/Scripts/python.exe work/m16-vps/remote.py work/m16-vps/diagnose-status.sh --timeout 45 --save-private",
+      "result": "PASS exit0"
+    }
+  ]
+}

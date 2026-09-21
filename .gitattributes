@@ -1,0 +1,6 @@
+# Preserve the bytes of the verified baseline, vendor checksums and public CA.
+# Git must not silently rewrite them according to a machine's core.autocrlf.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Shell entrypoints must remain executable by Linux shells after a checkout.
+*.sh text eol=lf

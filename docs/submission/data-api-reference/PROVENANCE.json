@@ -1,0 +1,13 @@
+{
+  "source": "https://gitverse.ru/stasnorman/example-data-api",
+  "commit": "8504a6d9b39e6f652bce689d96e88538d7541c6b",
+  "schema_version": "1.0",
+  "retrieved_on": "2026-09-19",
+  "files": {
+    "DATA-API.schema.json": "8db9f30a469ab2117b68a248d44a39558249184c242c92353cce8d33e9164cc2",
+    "validate_data_api.py": "7f7eb394e3ed300ac23ac8390bc5da8eebc4e09c6b43cf6861f8025e013e6379",
+    "licence.md": "6fabac47fa2777e97d86e683b346efd6a283ace3ee035305dd8d48b7d243b577"
+  },
+  "modifications": "None; exact upstream bytes.",
+  "attribution": "Copyright © 2026 Stanislav Makievskiy; supplied licence.md retained."
+}

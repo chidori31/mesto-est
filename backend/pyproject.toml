@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=75,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mesto-est"
+version = "0.1.0"
+description = "Mesto est modular monolith backend foundation"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "sqlalchemy[asyncio]>=2.0.36,<2.1",
+  "alembic>=1.14,<2",
+  "asyncpg>=0.30,<1",
+  "uvicorn>=0.34,<1",
+  "httpx>=0.28,<1",
+  "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-asyncio>=1.0,<2",
+  "httpx2>=2.13,<3",
+  "ruff>=0.9,<1",
+  "setuptools>=75,<83",
+  "uv>=0.9,<1",
+  "jsonschema==4.26.0",
+  "openapi-spec-validator==0.9.0",
+  "PyYAML==6.0.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "--strict-markers"
+markers = ["integration: requires a dedicated PostgreSQL database"]
+filterwarnings = [
+  "error",
+  # Starlette 1.6 uses this deprecated AnyIO alias during TestClient import.
+  "ignore:The anyio.abc.BlockingPortal alias is deprecated:DeprecationWarning:starlette.testclient",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]

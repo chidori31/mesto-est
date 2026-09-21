@@ -1,0 +1,72 @@
+{
+  "verified_at_utc": "2026-09-18T14:58:38.337263+00:00",
+  "certificates": [
+    {
+      "source_url": "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt",
+      "path": "<USER_HOME>\\Documents\\Codex\\2026-09-16\\firecrawl-plugin-app-6a314a73f8ac819195b0d55e36b9c609-openai-curated-2\\outputs\\mesto-est\\work\\m16-local\\certs\\russian_trusted_root_ca_pem.crt",
+      "download_tls_verified": true,
+      "download_tls_version": "TLSv1.3",
+      "download_tls_peer_subject": "CN=www.gu-st.ru",
+      "download_tls_peer_issuer": "CN=GlobalSign GCC R3 DV TLS CA 2020,O=GlobalSign nv-sa,C=BE",
+      "file_sha256": "936a43fea6e8e525bcc0f81acd9c3d21b4fc4b9b68acea7906d698005afc6504",
+      "certificate_der_sha256": "d26d2d0231b7c39f92cc738512ba54103519e4405d68b5bd703e9788ca8ecf31",
+      "subject": "CN=Russian Trusted Root CA,O=The Ministry of Digital Development and Communications,C=RU",
+      "issuer": "CN=Russian Trusted Root CA,O=The Ministry of Digital Development and Communications,C=RU",
+      "not_before": "2022-03-01T21:04:15+00:00",
+      "not_after": "2032-02-27T21:04:15+00:00",
+      "ca": true,
+      "basic_constraints_critical": true,
+      "key_cert_sign": true,
+      "crl_sign": true
+    },
+    {
+      "source_url": "https://gu-st.ru/content/lending/russian_trusted_sub_ca_pem.crt",
+      "path": "<USER_HOME>\\Documents\\Codex\\2026-09-16\\firecrawl-plugin-app-6a314a73f8ac819195b0d55e36b9c609-openai-curated-2\\outputs\\mesto-est\\work\\m16-local\\certs\\russian_trusted_sub_ca_pem.crt",
+      "download_tls_verified": true,
+      "download_tls_version": "TLSv1.3",
+      "download_tls_peer_subject": "CN=www.gu-st.ru",
+      "download_tls_peer_issuer": "CN=GlobalSign GCC R3 DV TLS CA 2020,O=GlobalSign nv-sa,C=BE",
+      "file_sha256": "f0ae589f36774f29ef3648f7984b08d42fcce6f1ffeeb6236d773daeb2744ea6",
+      "certificate_der_sha256": "bbbde2103e790b999ec62bd03cf625a5a2e7c316e10afe6a490eedead8b3fd9b",
+      "subject": "CN=Russian Trusted Sub CA,O=The Ministry of Digital Development and Communications,C=RU",
+      "issuer": "CN=Russian Trusted Root CA,O=The Ministry of Digital Development and Communications,C=RU",
+      "not_before": "2022-03-02T11:25:19+00:00",
+      "not_after": "2027-03-06T11:25:19+00:00",
+      "ca": true,
+      "basic_constraints_critical": true,
+      "key_cert_sign": true,
+      "crl_sign": true
+    }
+  ],
+  "root_self_signature_verified": true,
+  "sub_signature_verified_by_root": true,
+  "bundle": "<USER_HOME>\\Documents\\Codex\\2026-09-16\\firecrawl-plugin-app-6a314a73f8ac819195b0d55e36b9c609-openai-curated-2\\outputs\\mesto-est\\work\\m16-local\\certs\\max-russian-trusted-ca.pem",
+  "bundle_sha256": "6b0878aec15ce67eac22dee8eb2755eee019cb60d20a99d8fa970e79a75874c7",
+  "provenance_reference": "https://www.rustore.ru/help/developers/monetization/payment-callback/Preparing-the-server-for-RuStore%20API",
+  "max_handshake": {
+    "verified_at_utc": "2026-09-18T14:59:07.172833+00:00",
+    "target_host": "platform-api2.max.ru",
+    "tls_context_source": "<USER_HOME>\\Documents\\Codex\\2026-09-16\\firecrawl-plugin-app-6a314a73f8ac819195b0d55e36b9c609-openai-curated-2\\outputs\\mesto-est\\backend\\src\\mesto_est\\integrations\\max\\client.py",
+    "tls_context_source_sha256": "abcf0235c3d21bbab3727040883e1b73cd6d2b1af8507c795f7cee3b9d19616a",
+    "bundle": "<USER_HOME>\\Documents\\Codex\\2026-09-16\\firecrawl-plugin-app-6a314a73f8ac819195b0d55e36b9c609-openai-curated-2\\outputs\\mesto-est\\work\\m16-local\\certs\\max-russian-trusted-ca.pem",
+    "hostname_validation": true,
+    "certificate_required": true,
+    "tls_version": "TLSv1.3",
+    "cipher": [
+      "TLS_AES_256_GCM_SHA384",
+      "TLSv1.3",
+      256
+    ],
+    "handshake": "PASS",
+    "http_request_sent": false,
+    "credentials_sent": false,
+    "peer_subject": "1.2.643.100.1=1247700595230,1.2.643.100.4=9714058267,STREET=Leningradskiy pr. 39 b.79,L=Moscow,ST=77 Moscow,C=RU,O=MAX LLC,CN=*.max.ru",
+    "peer_issuer": "CN=Russian Trusted Sub CA,O=The Ministry of Digital Development and Communications,C=RU",
+    "peer_der_sha256": "78c854e2b4f22480b1ca8e2e0c2a2a277c23792198ad8b34d19590599dfd2925",
+    "peer_not_after": "2027-06-06T12:35:09+00:00",
+    "peer_dns_names": [
+      "*.max.ru"
+    ]
+  },
+  "public_edition_note": "M17 redacts machine paths and live object/request IDs. PRIVATE-LIVE-REF labels are not API inputs. Verification outcomes/timestamps are preserved."
+}

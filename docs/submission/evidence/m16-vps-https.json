@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-09-18T20:55:48.037283+00:00",
+  "origin": "https://147.45.216.95",
+  "trusted_tls": true,
+  "tls_version": "TLSv1.3",
+  "certificate_issuer": [
+    [
+      [
+        "countryName",
+        "US"
+      ]
+    ],
+    [
+      [
+        "organizationName",
+        "Let's Encrypt"
+      ]
+    ],
+    [
+      [
+        "commonName",
+        "YE2"
+      ]
+    ]
+  ],
+  "certificate_san": [
+    [
+      "IP Address",
+      "147.45.216.95"
+    ]
+  ],
+  "certificate_not_after": "Sep 25 11:56:09 2026 GMT",
+  "http": {
+    "/": 200,
+    "/health": 200,
+    "/ready": 200,
+    "/openapi.json": 200,
+    "/miniapp/": 200,
+    "/api/me/bookings": 401
+  },
+  "openapi_matches_current_source": true,
+  "assets_verified": 2,
+  "webhook_without_secret": 403,
+  "public_port_5432": "CLOSED_OR_FILTERED",
+  "public_port_8088": "CLOSED_OR_FILTERED",
+  "served_chain_certificates": 4,
+  "openssl_verified_ip": "PASS",
+  "status": "PASS"
+}

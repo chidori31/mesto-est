@@ -1,0 +1,22 @@
+title = "Mesto est current-tree secret scan"
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated/ignored local dependencies and scratch only; source/tests stay scanned"
+paths = [
+  '''(^|/)(\.git|\.venv|node_modules|__pycache__|\.pytest_cache|\.ruff_cache|dist|work|reports|test-results|playwright-report)/''',
+]
+
+[[allowlists]]
+description = "Reviewed SHA256 integrity metadata, restricted by file AND JSON property"
+condition = "AND"
+regexTarget = "line"
+paths = [
+  '''(^|/)docs/submission/data-api-reference/PROVENANCE\.json$''',
+  '''(^|/)docs/submission/evidence/m16-data-api-1\.0\.json$''',
+  '''(^|/)docs/submission/evidence/m16-vps-before-connection\.json$''',
+]
+regexes = [
+  '''^\s*"(?:DATA-API\.schema\.json|validate_data_api\.py|data_api_sha256|openapi_sha256)":\s*"[0-9a-f]{64}",?\s*$''',
+]
