@@ -1,6 +1,11 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 
-for (const width of [360, 1280]) {
+async function expectNoHorizontalScroll(page: Page) {
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(page.viewportSize()!.width);
+}
+
+for (const width of [320, 360, 1280]) {
   test(`MAX bridge contract fixture, ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     const errors: string[] = [];
@@ -19,8 +24,8 @@ for (const width of [360, 1280]) {
       starts_at: "2026-10-20T15:00:00Z",
       ends_at: "2026-10-20T16:00:00Z",
       timezone: "Europe/Moscow",
-      venue: "Мастерская на Лесной",
-      address: "Лесная, 4",
+      venue: width === 320 ? "Мастерская".repeat(7) : "Мастерская на Лесной",
+      address: width === 320 ? "Павильон".repeat(10) : "Лесная, 4",
       instructions: "Приходите за 10 минут до начала.",
       is_demo: true,
     };
@@ -40,7 +45,7 @@ for (const width of [360, 1280]) {
           : url.includes("offset=")
             ? {
                 items: [item],
-                has_more: false,
+                has_more: width === 320,
                 auth_mode: "max",
                 start_param: null,
                 bot_url: "https://max.ru/example_bot",
@@ -50,23 +55,28 @@ for (const width of [360, 1280]) {
     });
     await page.goto("/miniapp/");
     await expect(page.getByText(item.title)).toBeVisible();
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-    await page.screenshot({
-      path: `../docs/m8-list-${width}.png`,
-      fullPage: true,
-    });
+    await expect(page.getByText(item.venue)).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    if (width !== 320) {
+      await page.screenshot({
+        path: `../docs/m8-list-${width}.png`,
+        fullPage: true,
+      });
+    }
     await page.getByText(item.title).click();
     await expect(page.getByText(item.instructions)).toBeVisible();
+    await expect(page.getByText(item.address)).toBeVisible();
+    await expectNoHorizontalScroll(page);
     await page.getByRole("button", { name: "Мой пропуск" }).click();
     await expect(page.getByText("Пропуск на занятие")).toBeVisible();
-    await page.screenshot({
-      path: `../docs/m8-pass-${width}.png`,
-      fullPage: true,
-    });
+    await expect(page.getByText(item.address)).toBeVisible();
+    await expectNoHorizontalScroll(page);
+    if (width !== 320) {
+      await page.screenshot({
+        path: `../docs/m8-pass-${width}.png`,
+        fullPage: true,
+      });
+    }
     await page.getByRole("button", { name: "К записи", exact: false }).click();
     await expect(page.getByText(item.instructions)).toBeVisible();
     expect(errors).toEqual([]);

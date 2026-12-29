@@ -1,4 +1,5 @@
 :root {
+  --muted-text: #536557;
   font-family:
     Inter,
     ui-sans-serif,
@@ -42,7 +43,7 @@ button:hover:not(:disabled) {
 }
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #dd793b;
+  outline: 3px solid #b85723;
   outline-offset: 4px;
 }
 h1:focus {
@@ -76,7 +77,7 @@ h1:focus {
   display: block;
   font-size: 11px;
   font-weight: 500;
-  color: #68756b;
+  color: var(--muted-text);
   letter-spacing: 0.03em;
 }
 .max-label {
@@ -109,7 +110,7 @@ nav {
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 0.16em;
-  color: #637b65;
+  color: var(--muted-text);
 }
 h1 {
   font-size: clamp(30px, 5vw, 43px);
@@ -128,7 +129,7 @@ h3 {
   margin: 0 0 8px;
 }
 .lead {
-  color: #778175;
+  color: var(--muted-text);
   margin: 14px 0 30px;
   font-size: 15px;
 }
@@ -151,12 +152,15 @@ h3 {
   box-shadow: 0 3px 0 #e8eadf;
   font-weight: 400;
 }
-.booking-card h2 {
+.booking-card h2,
+.booking-card p,
+.detail dd,
+.pass-card p {
   overflow-wrap: anywhere;
 }
 .booking-card p {
   font-size: 13px;
-  color: #6c786d;
+  color: var(--muted-text);
   margin: 7px 0 28px;
 }
 .badge {
@@ -174,7 +178,7 @@ h3 {
 }
 .badge.expired {
   background: #edefe9;
-  color: #697164;
+  color: var(--muted-text);
 }
 .demo {
   font-size: 10px;
@@ -204,7 +208,7 @@ h3 {
 .state p {
   max-width: 430px;
   margin: 16px auto;
-  color: #6e7b70;
+  color: var(--muted-text);
   font-size: 14px;
 }
 .state button {
@@ -236,7 +240,7 @@ h3 {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #788274;
+  color: var(--muted-text);
   margin-top: 24px;
 }
 .detail dd {
@@ -248,7 +252,7 @@ h3 {
   display: block;
   font-weight: 400;
   font-size: 12px;
-  color: #7a8375;
+  color: var(--muted-text);
   margin-top: 6px;
 }
 .detail > button {
@@ -276,7 +280,7 @@ h3 {
 }
 .chat-note p {
   font-size: 12px;
-  color: #7b8376;
+  color: var(--muted-text);
 }
 .secondary {
   background: transparent;
@@ -298,7 +302,7 @@ h3 {
   margin-top: 20px;
 }
 .welcome p {
-  color: #6d796f;
+  color: var(--muted-text);
 }
 .welcome form {
   display: grid;
@@ -321,7 +325,7 @@ footer {
   border-top: 1px solid #dfe3d8;
   padding: 24px 0;
   font-size: 11px;
-  color: #75816f;
+  color: var(--muted-text);
 }
 footer span {
   font-size: 10px;
@@ -359,6 +363,9 @@ footer span {
   .booking-grid {
     grid-template-columns: 1fr;
   }
+  nav[aria-label] {
+    flex-wrap: wrap;
+  }
   .surface,
   .booking-card {
     padding: 24px;
@@ -385,7 +392,7 @@ footer span {
 }
 .pass-card small {
   display: block;
-  color: #75816f;
+  color: var(--muted-text);
   font-size: 12px;
 }
 .pass-card .pass-state {
